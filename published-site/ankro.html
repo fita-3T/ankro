@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Ankro - Tournament & Arena</title>
-<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- FontAwesome Icons -->
@@ -178,6 +178,11 @@
       background-color: rgba(57, 100, 141, 0.2);
       color: #f8fafc;
       padding-left: 1rem;
+    }
+    .custom-dropdown-option.is-selected {
+      background-color: rgba(57, 100, 141, 0.24);
+      border-color: rgba(57, 100, 141, 0.4);
+      color: #f8fafc;
     }
 
    /* Main chat styles (source lines 217–412) */
@@ -418,6 +423,15 @@
       #view-chat .chat-layout { min-height:30rem; }
     }
 
+    #header-actions { position: relative; }
+    #notification-control { position: static; }
+    #notif-dropdown {
+      position: absolute;
+      top: calc(100% + 0.5rem);
+      right: 0;
+      z-index: 9999;
+    }
+
     @media (max-width: 640px) {
       main {
         padding-bottom: 7.5rem;
@@ -430,7 +444,7 @@
         padding-right: 0.25rem;
       }
       #notif-dropdown {
-        right: -0.5rem;
+        right: 0;
         width: min(22rem, calc(100vw - 1rem));
       }
     }
@@ -468,9 +482,9 @@
       color: #f8fafc !important;
       border-color: #334155 !important;
     }
-    
 
-  
+
+
     /* =========================================================
        IMAGE-MATCHED COLOR SYSTEM
        Text: #E2E1EA | Background: #0B0F23 / #050711
@@ -652,7 +666,7 @@
       outline-offset: 2px;
     }
 
-  
+
     /* Live Stream Center */
     .stream-category{border:1px solid rgba(148,163,184,.18);background:rgba(15,23,42,.65);border-radius:.75rem;padding:.7rem .5rem;color:#cbd5e1;font-size:.7rem;font-weight:700;transition:all .18s ease}
     .stream-category:hover,.stream-category:focus-visible{border-color:var(--theme-primary);background:rgba(57,100,141,.2);color:#fff}
@@ -661,10 +675,173 @@
     .stream-thumb{position:relative;display:flex;aspect-ratio:16/9;align-items:center;justify-content:center;overflow:hidden;background:linear-gradient(135deg,#172554,#111827 55%,#312e81)}
     .stream-thumb:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(2,6,23,.6),transparent 60%)}
     .stream-thumb>*{position:relative;z-index:1}
-    .stream-live-pill{position:absolute;left:.65rem;top:.65rem;z-index:2;border-radius:.35rem;background:#dc2626;padding:.25rem .45rem;color:white;font-size:.58rem;font-weight:900;letter-spacing:.12em}
-    .stream-demo-pill{position:absolute;right:.65rem;top:.65rem;z-index:2;border-radius:.35rem;background:rgba(2,6,23,.8);padding:.25rem .45rem;color:#cbd5e1;font-size:.55rem;font-weight:800}
+    .stream-community-pill{position:absolute;right:.65rem;top:.65rem;z-index:2;border-radius:.35rem;background:rgba(2,6,23,.8);padding:.25rem .45rem;color:#cbd5e1;font-size:.55rem;font-weight:800}
     @media(max-width:480px){#view-streams .stream-card{border-radius:.85rem}#view-streams #stream-watch-panel{padding:.75rem}}
     @media(prefers-reduced-motion:reduce){.stream-card,.stream-category{transition:none!important}}
+
+    :root { --rb-primary: #39648D; --rb-accent: #7F7F7F; }
+    body {
+      background-image:
+        radial-gradient(ellipse at 12% 8%, rgba(57, 100, 141, .1), transparent 35%),
+        radial-gradient(ellipse at 88% 18%, rgba(127, 127, 127, .08), transparent 32%);
+    }
+    .hero-panel h1 { text-wrap: balance; }
+    .glass-card { transition: border-color .25s ease, background-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+    .glass-card:hover { border-color: rgba(156, 203, 250, .28); }
+    .view-panel:not(.hidden) { animation: ankroPageIn .32s cubic-bezier(.2, .7, .2, 1) both; }
+    .view-panel.is-exiting { animation: none; opacity: 0; transform: translateX(-8px); pointer-events: none; transition: opacity .14s ease, transform .14s ease; }
+    @keyframes ankroPageIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .ankro-reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s cubic-bezier(.2, .7, .2, 1); }
+    .ankro-reveal.ankro-visible { opacity: 1; transform: translateY(0); }
+    button:not(.nav-tab-btn) { transition: transform .18s ease, filter .18s ease, box-shadow .18s ease; }
+    button:not(:disabled):hover { filter: brightness(1.08); }
+    button:not(:disabled):active { transform: scale(.98); }
+    .glass-card.ankro-spotlight { position: relative; isolation: isolate; }
+    .glass-card.ankro-spotlight::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(360px circle at var(--mx, 50%) var(--my, 50%), rgba(156, 203, 250, .1), transparent 42%);
+      transition: opacity .25s ease;
+      z-index: 0;
+    }
+    .glass-card.ankro-spotlight:hover::after { opacity: 1; }
+    .glass-card.ankro-spotlight > * { position: relative; }
+
+    :root { --safe-bottom: env(safe-area-inset-bottom, 0px); }
+    body { min-width: 320px; }
+    main, main > .view-panel { width: 100%; min-width: 0; }
+    .view-panel *, header *, nav * { min-width: 0; }
+    input, select, textarea, button { max-width: 100%; }
+    input, select, textarea { font-size: 16px; }
+    img, video, canvas, svg { max-width: 100%; }
+    .view-panel h1, .view-panel h2, .view-panel h3, .view-panel p { overflow-wrap: anywhere; }
+    .view-panel .grid, .view-panel .grid > * { min-width: 0; }
+    .view-panel [class*="overflow-x-auto"] { -webkit-overflow-scrolling: touch; }
+    .view-panel table { width: 100%; }
+    #toast-container { width: min(24rem, calc(100vw - 1.5rem)); right: .75rem; }
+    #toast-container > * { max-width: 100%; overflow-wrap: anywhere; }
+    #mobile-menu-panel { max-height: calc(100dvh - 5rem); overflow-y: auto; }
+    #add-game-modal, #edit-handles-modal { overflow-y: auto; align-items: center; }
+    #add-game-modal > div, #edit-handles-modal > div { max-height: calc(100dvh - 2rem); overflow-y: auto; }
+    .chat-layout { min-height: 0; }
+    .chat-body-stream { min-height: 12rem; max-height: 55vh; overflow-y: auto; }
+    .chat-message .bubble { max-width: min(82%, 38rem); overflow-wrap: anywhere; }
+    .chat-layout > div { min-width: 0; }
+    .hero-panel { overflow: hidden; }
+    .hero-panel h1 { font-size: clamp(1.55rem, 5vw, 3rem); }
+    .hero-panel .inline-flex { max-width: 100%; white-space: normal; }
+    .nav-tab-btn { flex: 1 1 0; }
+    .nav-tab-btn.active { transform: none; }
+    nav { padding-bottom: calc(.25rem + var(--safe-bottom)); }
+    nav > div { max-width: min(100%, 48rem); }
+
+    @media (min-width: 769px) and (max-width: 1100px) {
+      main { padding-left: 1.25rem; padding-right: 1.25rem; }
+      .chat-layout { min-height: 32rem; }
+      .chat-layout > div:first-child { width: clamp(15rem, 28vw, 19rem); }
+      .view-panel .grid { gap: 1rem; }
+      #podium-container { align-items: stretch; }
+    }
+    @media (max-width: 768px) {
+      body { padding-bottom: calc(5.5rem + var(--safe-bottom)) !important; }
+      header { padding: .55rem .65rem !important; }
+      header > div { gap: .5rem; }
+      header > div > button:first-child { max-width: calc(100vw - 8rem); }
+      main { padding: 1rem .75rem 1.5rem !important; }
+      main > .view-panel { gap: 1.25rem; }
+      .hero-panel { padding: 1.25rem !important; border-radius: 1rem; }
+      .hero-panel h1 { line-height: 1.18; }
+      .hero-panel .pt-2.flex { gap: .6rem; }
+      .hero-panel .pt-2.flex button { flex: 1 1 100%; justify-content: center; }
+      .view-panel .grid { grid-template-columns: minmax(0, 1fr) !important; }
+      #view-home .grid.grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #view-home .grid.grid-cols-2 > .glass-card { padding: .8rem; gap: .6rem; }
+      #view-home .grid.grid-cols-2 .w-12 { width: 2.25rem; height: 2.25rem; }
+      #view-home .grid.grid-cols-2 .text-2xl { font-size: clamp(1rem, 4vw, 1.4rem); line-height: 1.25; }
+      #view-home .grid.grid-cols-2 .text-xs { font-size: .68rem; }
+      .view-panel .flex.items-center.justify-between { flex-wrap: wrap; }
+      .view-panel .flex.items-center.justify-between > * { min-width: 0; }
+      .view-panel .overflow-x-auto { max-width: 100%; }
+      #view-chat .chat-layout { min-height: calc(100dvh - 13rem); }
+      #view-chat .chat-layout > div:first-child { width: 100%; border-right: 0; }
+      #view-chat #chat-main-panel { min-height: calc(100dvh - 13rem); }
+      #view-chat .chat-body-stream { max-height: none; min-height: 0; flex: 1; }
+      #view-chat .chat-layout.mobile-chat-open > div:first-child { display: none !important; }
+      #view-chat .chat-layout.mobile-chat-open #chat-main-panel { display: flex !important; }
+      #view-chat .chat-header, #view-chat .chat-body { padding: .85rem; }
+      #view-chat form { padding: .65rem; }
+      #view-chat #chat-input { min-width: 0; }
+      #view-profile .profile-hero, #view-profile .profile-header { flex-wrap: wrap; }
+      #view-profile .text-2xl, #view-profile .text-3xl { overflow-wrap: anywhere; }
+      #view-cashout form, #view-auth form { width: 100%; }
+      #view-cashout .grid, #view-search .grid { grid-template-columns: minmax(0, 1fr) !important; }
+      #view-search .grid > * { width: 100%; }
+      #view-tournaments .grid, #view-search #players-grid { grid-template-columns: minmax(0, 1fr) !important; }
+      #view-rankings #podium-container { grid-template-columns: minmax(0, 1fr) !important; }
+      #view-rankings #user-rank-banner { align-items: stretch; }
+      .nav-tab-btn { padding: .4rem .1rem !important; gap: .2rem !important; }
+      .nav-tab-btn i { font-size: 1rem !important; }
+      .nav-tab-btn span { font-size: clamp(7px, 2.2vw, 9px) !important; letter-spacing: 0 !important; }
+      nav > div { padding: .35rem .25rem !important; border-radius: 1rem !important; }
+      .glass-card { border-radius: 1rem; }
+      #toast-container { top: 4.5rem; }
+    }
+    @media (max-width: 480px) {
+      header { gap: .25rem; }
+      header > div { justify-content: space-between; }
+      #header-avatar { width: 2rem !important; height: 2rem !important; }
+      #header-gamertag { max-width: 4.5rem; font-size: .7rem !important; }
+      header .w-14 { width: 2.5rem; }
+      #header-points { font-size: .62rem; }
+      #mobile-menu-toggle { padding: .45rem !important; }
+      main { padding-left: .6rem !important; padding-right: .6rem !important; }
+      .hero-panel { padding: 1rem !important; }
+      .hero-panel .inline-flex { font-size: .58rem !important; letter-spacing: .04em; }
+      .hero-panel p { font-size: .82rem !important; }
+      .view-panel .glass-card.p-6 { padding: 1rem !important; }
+      .view-panel .p-5, .view-panel .p-4 { padding: .85rem !important; }
+      #view-home .grid.grid-cols-2 { gap: .55rem !important; }
+      #view-home .grid.grid-cols-2 .text-xs { line-height: 1.25; }
+      .nav-tab-btn span { display: none; }
+      .nav-tab-btn i { font-size: 1.05rem !important; }
+      nav > div { max-width: 100%; }
+      #view-chat .chat-message .bubble { max-width: 88%; }
+      #add-game-modal, #edit-handles-modal { padding: .6rem; }
+      #add-game-modal > div, #edit-handles-modal > div { padding: 1rem; }
+      .view-panel button, .view-panel a { min-height: 2.25rem; }
+    }
+    @media (min-width: 481px) and (max-width: 768px) {
+      #view-tournaments .grid, #view-search #players-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #view-cashout .grid { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; }
+      #view-chat .chat-layout { min-height: 30rem; }
+    }
+    @media (max-width: 360px) {
+      #header-level-progress-bar, #header-points { display: none; }
+      #header-level-text { font-size: 8px !important; }
+      .nav-tab-btn { min-width: 2.3rem; }
+      #view-home .grid.grid-cols-2 { grid-template-columns: minmax(0, 1fr) !important; }
+    }
+    @media (hover: none) {
+      .glass-card:hover { transform: none; }
+      button:not(:disabled):hover { filter: none; }
+      .glass-card.ankro-spotlight::after { display: none; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+      }
+      .ankro-reveal { opacity: 1; transform: none; }
+    }
 
   </style>
 </head>
@@ -673,24 +850,24 @@
   <!-- ================= TOP HEADER BAR ================= -->
   <header class="sticky top-0 z-40 w-full glass-card border-b border-slate-800/80 px-4 py-3 sm:px-6">
     <div class="max-w-7xl mx-auto flex items-center justify-between">
-      
+
       <!-- Top Left Avatar & Profile Quick-Access with Dynamic Level Progress Bar -->
       <button onclick="navigateTo('profile')" class="flex items-center gap-2 sm:gap-3 group text-left focus:outline-none rounded-xl p-1 sm:p-1.5 transition-all hover:bg-slate-800/50 dark:hover:bg-slate-800/50 light:hover:bg-slate-200 min-w-0 shrink">
         <div class="relative shrink-0">
-          <img id="header-avatar" src="https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=150&auto=format&fit=crop&q=80" alt="User Avatar" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-brand-purple">
-          <span class="absolute bottom-0 right-0 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-brand-emerald rounded-full border-2 border-slate-950 dark:border-slate-950 light:border-white"></span>
+          <img id="header-avatar" src="favicon.svg" alt="Guest profile" class="w-9 h-9 sm:w-11 sm:h-11 rounded-full object-cover border-2 border-brand-purple">
+          <span id="header-status-dot" class="hidden absolute bottom-0 right-0 w-2.5 h-2.5 sm:w-3 sm:h-3 bg-brand-emerald rounded-full border-2 border-slate-950 dark:border-slate-950 light:border-white"></span>
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1 sm:gap-1.5">
-            <span id="header-gamertag" class="font-display font-semibold text-xs sm:text-base text-slate-100 dark:text-slate-100 light:text-slate-900 truncate">Fita</span>
-            <span class="bg-brand-purple/20 text-brand-purple dark:text-purple-300 light:text-purple-800 text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded border border-brand-purple/40 shrink-0">ETH PRO</span>
+            <span id="header-gamertag" class="font-display font-semibold text-xs sm:text-base text-slate-100 dark:text-slate-100 light:text-slate-900 truncate">Guest explorer</span>
+            <span id="header-account-badge" class="hidden bg-brand-purple/20 text-brand-purple dark:text-purple-300 light:text-purple-800 text-[9px] sm:text-[10px] font-bold px-1 sm:px-1.5 py-0.5 rounded border border-brand-purple/40 shrink-0">ETH PRO</span>
           </div>
 
           <!-- Level Progress Bar & Points Widget -->
-          <div class="mt-0.5 sm:mt-1 flex items-center gap-1.5 sm:gap-2">
+          <div id="header-account-progress" class="hidden mt-0.5 sm:mt-1 items-center gap-1.5 sm:gap-2">
             <!-- Level Tag -->
             <span id="header-level-text" class="font-display font-black text-[9px] sm:text-[10px] bg-brand-gold text-slate-950 px-1 sm:px-1.5 py-0.2 rounded-md shrink-0">LVL 24</span>
-            
+
             <!-- Dynamic Progress Bar -->
             <div class="w-14 xs:w-20 sm:w-28 h-1.5 sm:h-2 bg-slate-800 light:bg-slate-300 rounded-full overflow-hidden border border-slate-700/60 light:border-slate-400 relative" title="Level Progress">
               <div id="header-level-progress-bar" class="h-full bg-gradient-to-r from-brand-purple via-brand-cyan to-brand-gold rounded-full transition-all duration-500" style="width: 85%;"></div>
@@ -718,16 +895,16 @@
       </div>
 
       <!-- Header Actions: Theme Toggle, Notifications & Play -->
-      <div class="flex items-center gap-1.5 sm:gap-2 relative shrink-0">
+      <div id="header-actions" class="flex items-center gap-1.5 sm:gap-2 relative shrink-0">
         <!-- Notification Bell Button & Dropdown -->
-        <div class="relative">
+        <div id="notification-control" class="relative">
           <button onclick="toggleNotifications()" class="p-1.5 sm:p-2 rounded-xl bg-slate-800 dark:bg-slate-800 light:bg-slate-200 text-slate-200 dark:text-slate-200 light:text-slate-900 hover:bg-slate-700 light:hover:bg-slate-300 transition-colors text-xs sm:text-sm relative" title="Notifications">
             <i class="fa-solid fa-bell text-brand-cyan"></i>
             <span id="notif-badge" class="absolute -top-1 -right-1 w-3.5 h-3.5 sm:w-4 sm:h-4 bg-brand-gold text-slate-950 font-black text-[8px] sm:text-[9px] rounded-full flex items-center justify-center">3</span>
           </button>
 
           <!-- Notification Dropdown Menu -->
-          <div id="notif-dropdown" class="hidden absolute right-0 mt-2 w-72 sm:w-96 max-w-[90vw] glass-card rounded-2xl border border-slate-800 light:border-slate-300 shadow-2xl p-3 sm:p-4 z-50 space-y-3 bg-slate-900/95 dark:bg-slate-900/95 light:bg-white">
+          <div id="notif-dropdown" class="hidden absolute right-0 w-72 sm:w-96 max-w-[90vw] glass-card rounded-2xl border border-slate-800 light:border-slate-300 shadow-2xl p-3 sm:p-4 z-50 space-y-3 bg-slate-900/95 dark:bg-slate-900/95 light:bg-white">
             <div class="flex items-center justify-between pb-2 border-b border-slate-800 light:border-slate-200">
               <span class="font-display font-bold text-xs uppercase tracking-wider text-slate-100 dark:text-white light:text-slate-900 flex items-center gap-2">
                 <i class="fa-solid fa-bell text-brand-cyan"></i> Notifications
@@ -742,7 +919,7 @@
                   <span class="text-[9px] opacity-75">Just now</span>
                 </div>
                 <p class="text-xs text-slate-200 dark:text-slate-200 light:text-slate-800 leading-snug">
-                  Congratulations Fita! You qualified #7 in this demo leaderboard. Tournament invitations are simulated.
+                  Qualified players are being notified about the Grand Final.
                 </p>
               </div>
 
@@ -762,24 +939,24 @@
                   <span class="text-[9px] text-slate-400">1d ago</span>
                 </div>
                 <p class="text-xs text-slate-300 dark:text-slate-300 light:text-slate-700 leading-snug">
-                  Welcome Fita! Explore demo tournaments, player rankings, and community features. All balances and transactions are simulated.
+                  Welcome to Ankro! Explore tournaments, player rankings, and community features.
                 </p>
               </div>
             </div>
           </div>
         </div>
 
-        <button onclick="navigateTo('cashout')" class="hidden sm:flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-brand-emerald/20 hover:bg-brand-emerald/30 border border-brand-emerald/40 text-brand-emerald dark:text-emerald-400 light:text-emerald-700 text-xs font-bold transition-all">
+        <button id="header-balance-btn" onclick="navigateTo('cashout')" class="hidden items-center gap-1.5 px-2.5 sm:px-3 py-1.5 sm:py-2 rounded-xl bg-brand-emerald/20 hover:bg-brand-emerald/30 border border-brand-emerald/40 text-brand-emerald dark:text-emerald-400 light:text-emerald-700 text-xs font-bold transition-all">
           <i class="fa-solid fa-wallet"></i>
-          <span id="header-balance">DEMO · 14,250 ETB</span>
+          <span id="header-balance">WALLET · 14,250 ETB</span>
         </button>
 
-        <button id="auth-btn" onclick="navigateTo('auth')" class="hidden lg:flex items-center gap-2 px-3 py-2 rounded-xl bg-slate-800 dark:bg-slate-800 light:bg-slate-200 hover:bg-slate-700 light:hover:bg-slate-300 text-xs font-semibold border border-slate-700/60 light:border-slate-300 text-slate-200 dark:text-slate-200 light:text-slate-900">
-          <i class="fa-solid fa-user-lock text-brand-cyan dark:text-cyan-400 light:text-cyan-700"></i>
-          <span id="auth-btn-text">Account</span>
+        <button id="auth-btn" onclick="handleAccountButton()" class="flex items-center gap-1.5 px-2 sm:px-3 py-2 rounded-xl bg-slate-800 dark:bg-slate-800 light:bg-slate-200 hover:bg-slate-700 light:hover:bg-slate-300 text-[10px] sm:text-xs font-semibold border border-slate-700/60 light:border-slate-300 text-slate-200 dark:text-slate-200 light:text-slate-900">
+          <i id="auth-btn-icon" class="fa-solid fa-user-plus text-brand-cyan dark:text-cyan-400 light:text-cyan-700"></i>
+          <span id="auth-btn-text">Sign in</span>
         </button>
-        
-        <button onclick="navigateTo('tournaments')" class="px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-brand-purple hover:bg-purple-700 text-white text-xs sm:text-sm font-bold transition-all">
+
+        <button onclick="navigateTo('tournaments')" class="hidden sm:block px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-brand-purple hover:bg-purple-700 text-white text-xs sm:text-sm font-bold transition-all">
           <i class="fa-solid fa-gamepad mr-1 sm:mr-1.5"></i> Play
         </button>
       </div>
@@ -815,10 +992,10 @@
             <i class="fa-solid fa-flag text-brand-emerald"></i> Official Ankro League • Season 4
           </div>
           <h1 class="font-display font-black text-3xl xs:text-4xl sm:text-5xl tracking-tight text-slate-100 dark:text-white light:text-slate-900 leading-tight">
-            WELCOME TO <span class="text-brand-purple">ANKRO</span>, FITA!
+            WELCOME TO <span class="text-brand-purple">ANKRO</span>!
           </h1>
           <p class="text-slate-300 dark:text-slate-300 light:text-slate-600 text-sm sm:text-base leading-relaxed max-w-2xl">
-            Join official competitive tournaments across Ethiopia in PUBG Mobile, EA FC 24, FIFA, and Mobile Legends. Collect tournament points to enter the <strong class="text-brand-gold">Top 10 Leaderboard</strong>. Prize amounts and wallet activity are simulated for this demonstration; no real payments are processed.
+            Explore competitions across Ethiopia in PUBG Mobile, EA FC 24, FIFA, and Mobile Legends. Collect tournament points and climb the <strong class="text-brand-gold">Top 10 Leaderboard</strong>. Prize figures are illustrative; no payments are processed.
           </p>
           <div class="pt-2 flex flex-wrap gap-3">
             <button onclick="navigateTo('tournaments')" class="px-5 py-3 sm:px-6 rounded-xl bg-brand-purple hover:bg-purple-700 text-white font-display font-extrabold text-xs sm:text-sm transition-all shadow-lg shadow-brand-purple/20">
@@ -845,7 +1022,7 @@
           </div>
           <div>
             <div class="text-2xl font-display font-bold text-slate-100 dark:text-white light:text-slate-900">150,000 ETB</div>
-            <div class="text-xs text-slate-400 light:text-slate-500">Simulated season prize pool</div>
+            <div class="text-xs text-slate-400 light:text-slate-500">Illustrative season prize pool</div>
           </div>
         </div>
 
@@ -865,7 +1042,7 @@
           </div>
           <div>
             <div class="text-2xl font-display font-bold text-slate-100 dark:text-white light:text-slate-900">Telebirr</div>
-            <div class="text-xs text-slate-400 light:text-slate-500">Simulated wallet only</div>
+            <div class="text-xs text-slate-400 light:text-slate-500">Wallet overview</div>
           </div>
         </div>
 
@@ -902,11 +1079,11 @@
           HOW TO PLAY & WIN IN ETHIOPIA
         </h2>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-          
+
           <div class="space-y-2 p-4 rounded-xl bg-slate-900/60 dark:bg-slate-900/60 light:bg-slate-100 border border-slate-800 light:border-slate-300">
             <div class="w-8 h-8 rounded-full bg-brand-purple text-white font-display font-black flex items-center justify-center text-sm mb-3">1</div>
             <h3 class="font-bold text-slate-100 dark:text-white light:text-slate-900">Enter & Accumulate Points</h3>
-            <p class="text-xs text-slate-400 light:text-slate-600">Use a demo profile, explore sample matches, and view simulated leaderboard points.</p>
+            <p class="text-xs text-slate-400 light:text-slate-600">Explore matches, follow standings, and view leaderboard points.</p>
           </div>
 
           <div class="space-y-2 p-4 rounded-xl bg-slate-900/60 dark:bg-slate-900/60 light:bg-slate-100 border border-slate-800 light:border-slate-300">
@@ -918,7 +1095,7 @@
           <div class="space-y-2 p-4 rounded-xl bg-slate-900/60 dark:bg-slate-900/60 light:bg-slate-100 border border-slate-800 light:border-slate-300">
             <div class="w-8 h-8 rounded-full bg-brand-gold text-slate-950 font-display font-black flex items-center justify-center text-sm mb-3">3</div>
             <h3 class="font-bold text-slate-100 dark:text-white light:text-slate-900">Win Direct ETB Cash</h3>
-            <p class="text-xs text-slate-400 light:text-slate-600">Top-three prize amounts are fictional examples for this prototype. No cash prizes or transfers are provided.</p>
+            <p class="text-xs text-slate-400 light:text-slate-600">Prize amounts are illustrative. No cash prizes or transfers are provided.</p>
           </div>
 
         </div>
@@ -971,7 +1148,7 @@
           </div>
 
           <form onsubmit="handleSendMessage(event)" class="p-3 bg-slate-900/90 border-t border-slate-800 flex items-center gap-2">
-            <button type="button" onclick="showToast('Attachment picker opened')" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-paperclip"></i></button>
+            <button type="button" onclick="if (requireAccount('send messages')) showToast('Attachment picker opened')" class="w-9 h-9 rounded-xl bg-slate-800 text-slate-300 flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-paperclip"></i></button>
             <input type="text" id="chat-input" placeholder="Write a message..." required class="flex-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-xs text-slate-100 focus:outline-none focus:border-brand-purple">
             <button type="submit" class="w-9 h-9 rounded-xl bg-brand-purple text-slate-950 font-bold flex items-center justify-center text-xs shrink-0"><i class="fa-solid fa-paper-plane"></i></button>
           </form>
@@ -989,7 +1166,7 @@
           TOP 10 ARENA ROADMAP
         </h1>
         <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600 max-w-xl mx-auto">
-          Ranks 1 to 10 qualify for the Addis Ababa Grand Finale. Top 3 positions are shown with simulated demo prize values.
+          Ranks 1 to 10 qualify for the Addis Ababa Grand Finale. Top 3 positions include illustrative prize amounts.
         </p>
       </div>
 
@@ -998,7 +1175,7 @@
           <p class="text-[10px] uppercase tracking-[0.2em] text-slate-400 light:text-slate-600 font-semibold">Leaderboard Game</p>
           <h2 id="leaderboard-game-title" class="font-display font-black text-lg text-slate-100 dark:text-white light:text-slate-900">EA FC 24</h2>
         </div>
-        
+
         <!-- CUSTOM JAVASCRIPT DROPDOWN FOR LEADERBOARD GAME SELECTOR -->
         <div class="flex items-center gap-2 text-xs text-slate-300 light:text-slate-700 font-semibold">
           <span>Choose title</span>
@@ -1052,6 +1229,19 @@
 
     <!-- 3. PROFILE VIEW -->
     <section id="view-profile" class="view-panel space-y-6 hidden">
+      <div id="profile-guest-prompt" class="glass-card rounded-2xl border border-slate-800 p-6 sm:p-8 text-center">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-purple/15 text-2xl text-brand-purple">
+          <i class="fa-solid fa-user-lock"></i>
+        </div>
+        <h1 class="font-display text-xl font-black text-white sm:text-2xl">Your player profile</h1>
+        <p class="mx-auto mt-2 max-w-xl text-sm text-slate-400">Create an account or sign in to manage your player profile, games, and linked accounts. You can keep exploring public players without signing in.</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <button onclick="openAuth('signup')" class="rounded-xl bg-brand-purple px-5 py-3 text-xs font-bold text-white hover:brightness-110">Create account</button>
+          <button onclick="openAuth('login')" class="rounded-xl border border-slate-700 px-5 py-3 text-xs font-bold text-slate-200 hover:bg-slate-800">Sign in</button>
+          <button onclick="navigateTo('search')" class="rounded-xl border border-slate-700 px-5 py-3 text-xs font-bold text-slate-200 hover:bg-slate-800">Explore players</button>
+        </div>
+      </div>
+      <div id="profile-account-content" class="hidden space-y-6">
       <!-- Profile Header Banner -->
       <div class="glass-card rounded-2xl p-6 border border-slate-800 light:border-slate-300 relative">
 
@@ -1067,62 +1257,60 @@
               onclick="triggerAvatarChange()"
               aria-label="Change profile picture"
               class="absolute inset-0 bg-slate-950/70 rounded-2xl flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 group-focus-within:opacity-100 transition-opacity text-xs font-semibold text-white cursor-pointer"
-            >     
+            >
               <i class="fa-solid fa-camera text-base mb-1"></i>
               <span>Change</span>
             </button>
           </div>
 
           <!-- User Details -->
-          <div class="flex-1 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-              <div>
-                <div class="flex items-center justify-center sm:justify-start gap-2">
+          <div class="min-w-0 flex-1 space-y-3">
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+              <div class="min-w-0">
+                <div class="flex flex-wrap items-center justify-center gap-2 sm:justify-start">
                   <h1 id="profile-gamertag" class="font-display font-black text-2xl sm:text-3xl text-slate-100 dark:text-white light:text-slate-900">Fita</h1>
                   <span class="bg-brand-gold/20 text-brand-gold dark:text-amber-300 light:text-amber-800 font-display font-extrabold text-xs px-2 py-0.5 rounded-lg border border-brand-gold/40">LEVEL 24 RANKING</span>
                 </div>
                 <p id="profile-email" class="text-xs text-slate-400 light:text-slate-600">fita.ethiopia@esports-nexus.et</p>
               </div>
 
-              <!-- Points & Rank Badges -->
-              <div class="flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-                <div class="text-[10px] uppercase text-slate-400 light:text-slate-600 font-semibold">Withdrawable Balance</div>
-                <div class="font-display font-bold text-brand-emerald dark:text-emerald-400 light:text-emerald-700 text-sm sm:text-base"><span id="profile-balance">14,250</span> ETB</div>
-              </div>
-
-              <div class="px-3 py-1.5 rounded-xl bg-brand-gold/20 border border-brand-gold/40 text-center">
-                <div class="text-[10px] uppercase text-slate-400 light:text-slate-600 font-semibold">National Rank</div>
-                <div class="font-display font-bold text-slate-100 dark:text-white light:text-slate-900 text-sm sm:text-base">#<span id="profile-rank">7</span></div>
-              </div>
-
-              <button onclick="navigateTo('cashout')" class="px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-600 text-slate-950 font-display font-black text-xs transition-all flex items-center gap-2 shadow-sm">
-                <i class="fa-solid fa-money-bill-transfer text-sm"></i> DEMO CASH-OUT SIMULATOR
-              </button>
-            </div>
-          </div>
-
-          <!-- Bio Description with Edit Toggle -->
-          <div class="pt-2 border-t border-slate-800 light:border-slate-300 w-full">
-            <div class="flex items-center justify-between mb-1">
-              <span class="text-xs font-semibold text-slate-400 light:text-slate-600 uppercase tracking-wider">Player Bio</span>
-              <button id="edit-bio-btn" onclick="toggleBioEdit()" class="text-xs text-brand-purple hover:underline font-semibold flex items-center gap-1">
-                <i class="fa-solid fa-pen-to-square"></i> Edit Bio
-              </button>
-            </div>
-            
-            <p id="bio-text" class="text-xs sm:text-sm text-slate-300 light:text-slate-700 italic">
-              "Ethiopian competitive gamer from Addis Ababa. EA FC 24 and PUBG Mobile specialist targeting the Top 3 ETB prize spot!"
-            </p>
-
-            <!-- Bio Edit Form (Hidden by default) -->
-            <div id="bio-edit-box" class="hidden mt-2 space-y-2">
-              <textarea id="bio-input" rows="2" class="w-full bg-slate-900 light:bg-white border border-slate-700 light:border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-purple" placeholder="Write something about your gaming setup..."></textarea>
-              <div class="flex justify-end gap-2">
-                <button onclick="toggleBioEdit()" class="px-3 py-1 rounded bg-slate-800 light:bg-slate-200 text-xs text-slate-300 light:text-slate-800">Cancel</button>
-                <button onclick="saveBio()" class="px-3 py-1 rounded bg-brand-purple text-white font-bold text-xs">Save</button>
+              <div class="flex flex-wrap items-center justify-center gap-3 sm:justify-end">
+                <div class="text-center sm:text-left">
+                  <div class="text-[10px] uppercase text-slate-400 light:text-slate-600 font-semibold">Withdrawable Balance</div>
+                  <div class="font-display font-bold text-brand-emerald dark:text-emerald-400 light:text-emerald-700 text-sm sm:text-base"><span id="profile-balance">14,250</span> ETB</div>
+                </div>
+                <div class="px-3 py-1.5 rounded-xl bg-brand-gold/20 border border-brand-gold/40 text-center">
+                  <div class="text-[10px] uppercase text-slate-400 light:text-slate-600 font-semibold">National Rank</div>
+                  <div class="font-display font-bold text-slate-100 dark:text-white light:text-slate-900 text-sm sm:text-base">#<span id="profile-rank">7</span></div>
+                </div>
+                <button onclick="navigateTo('cashout')" class="px-4 py-2.5 rounded-xl bg-brand-emerald hover:bg-emerald-600 text-slate-950 font-display font-black text-xs transition-all flex items-center gap-2 shadow-sm">
+                  <i class="fa-solid fa-money-bill-transfer text-sm"></i> OPEN WALLET
+                </button>
               </div>
             </div>
 
+            <!-- Bio Description with Edit Toggle -->
+            <div class="border-t border-slate-800 pt-3 light:border-slate-300">
+              <div class="mb-1 flex items-center justify-between gap-2">
+                <span class="text-xs font-semibold text-slate-400 light:text-slate-600 uppercase tracking-wider">Player Bio</span>
+                <button id="edit-bio-btn" onclick="toggleBioEdit()" class="text-xs text-brand-purple hover:underline font-semibold flex items-center gap-1">
+                  <i class="fa-solid fa-pen-to-square"></i> Edit Bio
+                </button>
+              </div>
+
+              <p id="bio-text" class="text-xs sm:text-sm text-slate-300 light:text-slate-700 italic">
+                "Ethiopian competitive gamer from Addis Ababa. EA FC 24 and PUBG Mobile specialist targeting the Top 3 ETB prize spot!"
+              </p>
+
+              <!-- Bio Edit Form (Hidden by default) -->
+              <div id="bio-edit-box" class="hidden mt-2 space-y-2">
+                <textarea id="bio-input" rows="2" class="w-full bg-slate-900 light:bg-white border border-slate-700 light:border-slate-300 rounded-lg p-2.5 text-xs sm:text-sm text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-purple" placeholder="Write something about your gaming setup..."></textarea>
+                <div class="flex justify-end gap-2">
+                  <button type="button" onclick="toggleBioEdit()" class="px-3 py-1 rounded bg-slate-800 light:bg-slate-200 text-xs text-slate-300 light:text-slate-800">Cancel</button>
+                  <button type="button" onclick="saveBio()" class="px-3 py-1 rounded bg-brand-purple text-white font-bold text-xs">Save</button>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </div>
@@ -1163,6 +1351,7 @@
         </div>
 
       </div>
+      </div>
     </section>
 
 
@@ -1192,7 +1381,7 @@
           <div class="min-w-0 flex-1">
             <div class="mb-2 flex flex-wrap items-center justify-center gap-2 sm:justify-start">
               <span class="rounded-full border border-brand-emerald/40 bg-brand-emerald/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider text-emerald-300">
-                <i class="fa-solid fa-circle-check mr-1"></i> Community player
+                <i class="fa-solid fa-circle-check mr-1 text-green-400"></i> Community player
               </span>
               <span class="rounded-full border border-slate-600 bg-slate-800/80 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-slate-300">
                 Ethiopia
@@ -1265,10 +1454,10 @@
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-widest text-brand-emerald px-3 py-1 rounded-full bg-brand-emerald/20 border border-brand-emerald/40">
-            DEMO WALLET · SIMULATED
+            ANKRO WALLET
           </span>
-          <h1 class="font-display font-black text-2xl sm:text-3xl text-slate-100 dark:text-white light:text-slate-900 mt-1">DEMO CASH-OUT SIMULATOR</h1>
-          <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">Explore a simulated withdrawal workflow. No bank details are collected and no payments are processed.</p>
+          <h1 class="font-display font-black text-2xl sm:text-3xl text-slate-100 dark:text-white light:text-slate-900 mt-1">WALLET & CASH-OUT</h1>
+          <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">Review wallet activity and request a cash-out. Bank details are not collected and payments are not processed.</p>
         </div>
 
         <button onclick="navigateTo('profile')" class="self-start sm:self-auto px-3.5 py-2 rounded-xl bg-slate-800 light:bg-slate-200 text-xs font-bold text-slate-200 light:text-slate-800 border border-slate-700 light:border-slate-300">
@@ -1276,24 +1465,36 @@
         </button>
       </div>
 
+      <div id="cashout-guest-prompt" class="glass-card rounded-2xl border border-slate-800 p-6 sm:p-8 text-center">
+        <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-emerald/15 text-2xl text-brand-emerald">
+          <i class="fa-solid fa-wallet"></i>
+        </div>
+        <h2 class="font-display text-xl font-black text-white">Sign in to access your wallet</h2>
+        <p class="mx-auto mt-2 max-w-xl text-sm text-slate-400">Sign in to view your wallet activity. Requests stay in this browser; no payments are processed.</p>
+        <div class="mt-5 flex flex-wrap justify-center gap-3">
+          <button onclick="openAuth('signup')" class="rounded-xl bg-brand-purple px-5 py-3 text-xs font-bold text-white hover:brightness-110">Create account</button>
+          <button onclick="openAuth('login')" class="rounded-xl border border-slate-700 px-5 py-3 text-xs font-bold text-slate-200 hover:bg-slate-800">Sign in</button>
+        </div>
+      </div>
+      <div id="cashout-account-content" class="hidden space-y-6">
       <!-- Balance Summary Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="glass-card p-4 rounded-2xl border border-brand-emerald/40 bg-brand-emerald/5">
-          <div class="text-xs text-slate-400 light:text-slate-600 uppercase font-semibold">Demo Available Balance</div>
+          <div class="text-xs text-slate-400 light:text-slate-600 uppercase font-semibold">Available Balance</div>
           <div class="font-display font-black text-2xl sm:text-3xl text-brand-emerald dark:text-emerald-400 light:text-emerald-700 mt-1" id="cashout-available-balance">14,250 ETB</div>
-          <div class="text-[10px] text-slate-400 light:text-slate-500 mt-1"><i class="fa-solid fa-bolt text-brand-gold mr-1"></i> Demo balance only</div>
+          <div class="text-[10px] text-slate-400 light:text-slate-500 mt-1"><i class="fa-solid fa-bolt text-brand-gold mr-1"></i> Balance amounts are illustrative</div>
         </div>
 
         <div class="glass-card p-4 rounded-2xl border border-slate-800 light:border-slate-300">
-          <div class="text-xs text-slate-400 light:text-slate-600 uppercase font-semibold">Demo Pending Requests</div>
+          <div class="text-xs text-slate-400 light:text-slate-600 uppercase font-semibold">Pending Requests</div>
           <div class="font-display font-black text-2xl sm:text-3xl text-brand-gold dark:text-amber-400 light:text-amber-700 mt-1" id="cashout-pending-balance">1,500 ETB</div>
-          <div class="text-[10px] text-slate-400 light:text-slate-500 mt-1"><i class="fa-solid fa-clock mr-1"></i> Simulated request status</div>
+          <div class="text-[10px] text-slate-400 light:text-slate-500 mt-1"><i class="fa-solid fa-clock mr-1"></i> Requests saved in this browser</div>
         </div>
 
         <div class="glass-card p-4 rounded-2xl border border-slate-800 light:border-slate-300">
-          <div class="text-xs text-slate-400 light:text-slate-600 uppercase font-semibold">Demo Total Withdrawn</div>
+          <div class="text-xs text-slate-400 light:text-slate-600 uppercase font-semibold">Total Withdrawn</div>
           <div class="font-display font-black text-2xl sm:text-3xl text-slate-100 dark:text-white light:text-slate-900 mt-1" id="cashout-total-withdrawn">32,000 ETB</div>
-          <div class="text-[10px] text-slate-400 light:text-slate-500 mt-1"><i class="fa-solid fa-circle-check text-brand-emerald mr-1"></i> Demo history only</div>
+          <div class="text-[10px] text-slate-400 light:text-slate-500 mt-1"><i class="fa-solid fa-circle-check text-green-400 mr-1"></i> Illustrative activity</div>
         </div>
       </div>
 
@@ -1302,7 +1503,7 @@
         <!-- Withdrawal Form Card -->
         <div class="lg:col-span-2 glass-card rounded-2xl p-6 border border-slate-800 light:border-slate-300 space-y-5">
           <h2 class="font-display font-bold text-lg text-slate-100 dark:text-white light:text-slate-900 flex items-center gap-2">
-            <i class="fa-solid fa-money-bill-wave text-brand-emerald"></i> CREATE DEMO REQUEST
+            <i class="fa-solid fa-money-bill-wave text-brand-emerald"></i> REQUEST CASH-OUT
           </h2>
 
           <form id="cashout-form" onsubmit="handleCashoutSubmit(event)" class="space-y-4">
@@ -1329,7 +1530,7 @@
 
             <!-- CUSTOM JAVASCRIPT DROPDOWN FOR BANK/PAYMENT GATEWAY SELECTOR -->
             <div class="space-y-1">
-              <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Demo payment-method label</label>
+              <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Payment method</label>
               <div class="relative">
                 <button type="button" onclick="toggleDropdown('gateway-dropdown-menu', 'gateway-dropdown-arrow', event)" id="gateway-dropdown-btn" class="w-full flex items-center justify-between gap-3 bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl p-2.5 text-xs text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-emerald">
                   <span id="gateway-dropdown-selected" class="font-semibold">Telebirr (Ethio Telecom Mobile Money)</span>
@@ -1363,23 +1564,23 @@
             <!-- Account / Phone Details -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Demo reference label (optional)</label>
-                <input type="text" id="cashout-account" placeholder="Optional fictional reference" class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl p-2.5 text-xs text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-emerald">
+                <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Reference (optional)</label>
+                <input type="text" id="cashout-account" placeholder="Optional reference" class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl p-2.5 text-xs text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-emerald">
               </div>
 
               <div class="space-y-1">
-                <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Demo display name (optional)</label>
-                <input type="text" id="cashout-holder" placeholder="Optional demo name" class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl p-2.5 text-xs text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-emerald">
+                <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Account holder (optional)</label>
+                <input type="text" id="cashout-holder" placeholder="Optional display name" class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl p-2.5 text-xs text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-emerald">
               </div>
             </div>
 
             <div class="p-3 rounded-xl bg-slate-900/50 light:bg-slate-100 border border-slate-800 light:border-slate-300 text-[11px] text-slate-400 light:text-slate-600 flex items-center gap-2">
               <i class="fa-solid fa-shield-halved text-brand-emerald text-sm"></i>
-              <span>This is a local prototype only. Enter fictional demo labels if needed; never enter real bank, phone, or account information.</span>
+              <span>Requests stay in this browser and are not sent to banks or payment providers. Never enter real bank, phone, or account information.</span>
             </div>
 
             <button type="submit" class="w-full py-3 rounded-xl bg-brand-emerald hover:bg-emerald-600 text-slate-950 font-display font-black text-xs transition-all uppercase tracking-wider">
-              CREATE SIMULATED REQUEST
+              SUBMIT REQUEST
             </button>
 
           </form>
@@ -1391,7 +1592,7 @@
             <h3 class="font-display font-bold text-sm text-slate-100 dark:text-white light:text-slate-900 flex items-center gap-2">
               <i class="fa-solid fa-clock-rotate-left text-brand-purple"></i> TRANSACTION HISTORY
             </h3>
-            <span class="text-[10px] text-slate-400 light:text-slate-600">Demo log</span>
+            <span class="text-[10px] text-slate-400 light:text-slate-600">Local activity</span>
           </div>
 
           <div id="cashout-history-list" class="space-y-3">
@@ -1400,15 +1601,20 @@
         </div>
 
       </div>
+      </div>
     </section>
 
 
     <!-- 5. TOURNAMENTS VIEW -->
     <section id="view-tournaments" class="view-panel space-y-6 hidden">
+      <div id="tournament-guest-notice" class="flex flex-col gap-3 rounded-2xl border border-brand-purple/30 bg-brand-purple/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs text-slate-300">Browse tournaments and stream listings freely. Sign in when you’re ready to register or create a listing.</p>
+        <button onclick="openAuth('signup')" class="shrink-0 rounded-xl bg-brand-purple px-4 py-2.5 text-xs font-bold text-white hover:brightness-110">Create account</button>
+      </div>
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <h1 class="font-display font-black text-2xl sm:text-3xl text-slate-100 dark:text-white light:text-slate-900">TOURNAMENTS IN ETHIOPIA</h1>
-          <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">Join active matches, earn victory points, and win cash prizes paid in ETB.</p>
+          <p class="text-xs sm:text-sm text-slate-400 light:text-slate-600">Explore competitions, follow standings, and watch community streams.</p>
         </div>
 
         <!-- Category Filters -->
@@ -1427,7 +1633,7 @@
 
       <div class="glass-card rounded-2xl border border-slate-800 p-4 sm:p-5 space-y-4">
         <div class="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-          <div><p class="text-[10px] font-black uppercase tracking-[.2em] text-red-400">Tournament broadcasts</p><h2 class="mt-1 font-display text-lg font-black text-white">Watch the competition live</h2><p class="mt-1 text-xs text-slate-400">Tournament-linked streams, match commentary, and community chat.</p></div>
+          <div><p class="text-[10px] font-black uppercase tracking-[.2em] text-red-400">Tournament streams</p><h2 class="mt-1 font-display text-lg font-black text-white">Tournament stream listings</h2><p class="mt-1 text-xs text-slate-400">Tournament-linked listings, match commentary, and community chat.</p></div>
           <button onclick="navigateTo('streams')" class="rounded-xl border border-brand-purple/40 px-3 py-2 text-xs font-bold text-brand-purple hover:bg-brand-purple/10">Open Stream Arena <i class="fa-solid fa-arrow-right ml-1"></i></button>
         </div>
         <div id="tournament-broadcast-list" class="grid grid-cols-1 gap-3 md:grid-cols-2"></div>
@@ -1448,7 +1654,7 @@
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500"></i>
           <input type="text" id="player-search-input" onkeyup="searchPlayers()" placeholder="Search player name or game (e.g. Fita, EA FC 24, PUBG)..." class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl pl-10 pr-4 py-2.5 text-sm text-slate-100 light:text-slate-900 placeholder-slate-500 focus:outline-none focus:border-brand-purple">
         </div>
-        
+
         <!-- Custom Dropdown for Player Sorting -->
         <div class="relative min-w-[180px]">
           <button type="button" onclick="toggleDropdown('sort-dropdown-menu', 'sort-dropdown-arrow', event)" id="sort-dropdown-btn" class="w-full flex items-center justify-between gap-3 bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 text-slate-300 light:text-slate-800 text-xs rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-brand-purple shadow-inner transition-all">
@@ -1493,11 +1699,12 @@
 
         <div class="text-center space-y-1 mb-6">
           <h2 id="auth-title" class="font-display font-black text-xl text-slate-100 dark:text-white light:text-slate-900">WELCOME BACK, GAMER</h2>
-          <p id="auth-subtitle" class="text-xs text-slate-400 light:text-slate-600">Choose a demo username or email to preview the account experience.</p>
+          <p id="auth-subtitle" class="text-xs text-slate-400 light:text-slate-600">Sign in to continue to your Ankro account.</p>
+          <p id="auth-context" class="hidden rounded-xl border border-brand-purple/30 bg-brand-purple/10 px-3 py-2 text-xs text-slate-300" role="status"></p>
         </div>
 
         <form id="auth-form" onsubmit="handleAuthSubmit(event)" class="space-y-4">
-          
+
           <!-- Gamer Tag (Only on Signup) -->
           <div id="gamertag-field" class="space-y-1 hidden">
             <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Gamer Tag / Name</label>
@@ -1509,39 +1716,47 @@
 
           <!-- Email or Phone Field -->
           <div class="space-y-1">
-            <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Demo username or email</label>
+            <label class="text-xs font-semibold text-slate-300 light:text-slate-700">Username or email</label>
             <div class="relative">
               <i class="fa-solid fa-user absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500 text-xs"></i>
-              <input type="text" id="auth-email" required placeholder="demo-player" class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-purple">
+              <input type="text" id="auth-email" required placeholder="Username or email" class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl pl-9 pr-3 py-2.5 text-xs text-slate-100 light:text-slate-900 focus:outline-none focus:border-brand-purple">
             </div>
           </div>
 <!-- Submit Button -->
           <button type="submit" id="auth-submit-btn" class="w-full py-3 rounded-xl bg-brand-purple hover:bg-purple-700 text-white font-display font-black text-sm transition-all">
-            LOGIN TO ኢ-SPORT ETHIOPIA
+            LOGIN TO ANKRO
           </button>
         </form>
 
+        <button type="button" onclick="returnToBrowsing()" class="mt-4 w-full rounded-xl border border-slate-700 px-4 py-2.5 text-xs font-semibold text-slate-300 transition hover:bg-slate-800">
+          Continue exploring without signing in
+        </button>
+
         <div class="mt-6 text-center">
           <p class="text-xs text-slate-500">
-            ኢ-Sport Ethiopia • Demo account preview · No real authentication
+            Account sign-in is local to this page; no authentication service is connected.
           </p>
         </div>
       </div>
     </section>
 
-  
+
     <!-- LIVE STREAM CENTER -->
     <section id="view-streams" class="view-panel hidden space-y-7">
+      <div id="live-guest-notice" class="flex flex-col gap-3 rounded-2xl border border-brand-purple/30 bg-brand-purple/10 p-4 sm:flex-row sm:items-center sm:justify-between">
+        <p class="text-xs text-slate-300">Explore stream listings and the arena without an account. Sign in to chat, follow streamers, or create a listing.</p>
+        <button onclick="openAuth('signup')" class="shrink-0 rounded-xl bg-brand-purple px-4 py-2.5 text-xs font-bold text-white hover:brightness-110">Create account</button>
+      </div>
       <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div class="space-y-2">
           <div class="inline-flex items-center gap-2 rounded-full border border-red-500/30 bg-red-500/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[.2em] text-red-300">
             <span class="h-2 w-2 animate-pulse rounded-full bg-red-500"></span> ኢ-Sport Live
           </div>
           <h1 class="font-display text-2xl font-black tracking-tight text-white sm:text-4xl">LIVE STREAM <span class="text-brand-purple">ARENA</span></h1>
-          <p class="max-w-2xl text-sm text-slate-400">Watch community gameplay, discover streamers, and join live demo chats.</p>
+          <p class="max-w-2xl text-sm text-slate-400">Explore community stream listings, discover streamers, and join conversations.</p>
         </div>
         <button onclick="openStreamCreator()" class="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-purple px-4 py-3 text-sm font-bold text-white shadow-lg transition hover:brightness-110">
-          <i class="fa-solid fa-tower-broadcast"></i> Start streaming
+          <i class="fa-solid fa-tower-broadcast"></i> Create listing
         </button>
       </div>
 
@@ -1550,9 +1765,9 @@
           <div id="stream-featured" class="relative min-h-[220px] overflow-hidden rounded-2xl border border-slate-700 bg-slate-900 sm:min-h-[300px]">
             <div class="absolute inset-0 bg-gradient-to-br from-indigo-950 via-slate-900 to-slate-950"></div>
             <div class="relative flex min-h-[220px] flex-col justify-end p-6 sm:min-h-[300px]">
-              <span class="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-red-600 px-3 py-1 text-[10px] font-black tracking-widest text-white"><span class="h-2 w-2 rounded-full bg-white"></span> FEATURED LIVE</span>
+              <span class="mb-3 inline-flex w-fit items-center gap-2 rounded-full bg-red-600 px-3 py-1 text-[10px] font-black tracking-widest text-white"><span class="h-2 w-2 rounded-full bg-white"></span> FEATURED STREAM</span>
               <h2 class="font-display text-2xl font-black text-white sm:text-3xl">Ethiopia Esports Community</h2>
-              <p class="mt-2 max-w-xl text-sm text-slate-300">Explore featured gameplay and community broadcasts. Demo streams are clearly labelled.</p>
+              <p class="mt-2 max-w-xl text-sm text-slate-300">Explore featured community streams and player listings.</p>
               <button onclick="openStream('stream-1')" class="mt-5 w-fit rounded-xl bg-white px-5 py-3 text-xs font-extrabold text-slate-950 transition hover:bg-slate-200">Explore featured stream <i class="fa-solid fa-arrow-right ml-2"></i>
               </button>
             </div>
@@ -1560,8 +1775,8 @@
 
           <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <div>
-              <h2 class="font-display text-lg font-bold text-white">Live now</h2>
-              <p class="text-xs text-slate-400">Community demo broadcasts</p>
+              <h2 class="font-display text-lg font-bold text-white">Available listings</h2>
+              <p class="text-xs text-slate-400">Community stream listings</p>
             </div>
             <div class="flex flex-wrap gap-2">
               <input id="stream-search" type="search" oninput="renderStreams()" placeholder="Search streams..." aria-label="Search streams" class="w-full rounded-xl border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder:text-slate-500 sm:w-48">
@@ -1591,13 +1806,13 @@
           <div class="glass-card rounded-2xl border border-slate-800 p-4">
             <div class="mb-3 flex items-center justify-between">
               <h2 class="font-display text-sm font-bold text-white">Popular streamers</h2>
-              <span class="text-[10px] text-slate-500">DEMO DATA</span>
+              <span class="text-[10px] text-slate-500">COMMUNITY</span>
             </div>
             <div id="streamer-list" class="space-y-3"></div>
           </div>
           <div class="rounded-2xl border border-brand-purple/30 bg-brand-purple/10 p-4">
-            <div class="flex items-center gap-2 text-brand-purple"><i class="fa-solid fa-circle-info"></i><span class="text-xs font-bold">Prototype notice</span></div>
-            <p class="mt-2 text-xs leading-relaxed text-slate-300">Streams, viewers, follows, and chat messages on this page are simulated locally. No real broadcast or public chat is transmitted.</p>
+            <div class="flex items-center gap-2 text-brand-purple"><i class="fa-solid fa-circle-info"></i><span class="text-xs font-bold">Stream information</span></div>
+            <p class="mt-2 text-xs leading-relaxed text-slate-300">Listings, illustrative viewer counts, follows, and chat are stored only in this browser. No video broadcast or public chat is transmitted.</p>
           </div>
         </aside>
       </div>
@@ -1605,26 +1820,26 @@
       <div id="stream-watch-panel" class="hidden space-y-4 rounded-2xl border border-slate-700 bg-slate-900/70 p-3 sm:p-5">
         <div class="flex items-center justify-between gap-3">
           <div><p class="text-[10px] font-bold uppercase tracking-widest text-brand-purple">Now viewing</p><h2 id="watch-title" class="mt-1 font-display text-lg font-bold text-white">Stream title</h2></div>
-          <div class="flex gap-2"><button onclick="endDemoStream()" class="rounded-lg border border-red-500/40 px-3 py-2 text-xs text-red-300 hover:bg-red-500/10">End my stream</button><button onclick="closeStreamWatch()" class="rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:bg-slate-800"><i class="fa-solid fa-xmark mr-1"></i> Close</button></div>
+          <div class="flex gap-2"><button id="end-stream-btn" onclick="endStreamListing()" class="hidden rounded-lg border border-red-500/40 px-3 py-2 text-xs text-red-300 hover:bg-red-500/10">End my stream</button><button onclick="closeStreamWatch()" class="rounded-lg border border-slate-700 px-3 py-2 text-xs text-slate-300 hover:bg-slate-800"><i class="fa-solid fa-xmark mr-1"></i> Close</button></div>
         </div>
         <div class="grid grid-cols-1 gap-4 lg:grid-cols-[minmax(0,1.6fr)_minmax(260px,.7fr)]">
           <div>
             <div class="relative flex aspect-video items-center justify-center overflow-hidden rounded-xl border border-slate-700 bg-gradient-to-br from-indigo-950 via-slate-900 to-cyan-950">
               <div class="px-6 text-center">
                 <div class="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-white/5 text-2xl text-brand-purple"><i class="fa-solid fa-play"></i></div>
-                <p class="font-display text-sm font-bold text-white">Demo stream player</p>
-                <p class="mt-2 text-xs text-slate-400">No live video source is connected. This preview represents the stream viewing experience.</p>
+                <p class="font-display text-sm font-bold text-white">Stream player</p>
+                <p class="mt-2 text-xs text-slate-400">No live video source is connected; this player does not transmit or receive video.</p>
               </div>
-              <span id="watch-status" class="absolute left-3 top-3 rounded-md bg-red-600 px-2 py-1 text-[9px] font-black tracking-widest text-white">LIVE · DEMO</span>
+              <span id="watch-status" class="absolute left-3 top-3 rounded-md bg-red-600 px-2 py-1 text-[9px] font-black tracking-widest text-white">STREAM LISTING</span>
             </div>
             <div class="mt-3 flex flex-wrap items-center justify-between gap-3">
               <div class="flex items-center gap-3"><img id="watch-avatar" src="" alt="" class="h-10 w-10 rounded-full object-cover"><div><p id="watch-streamer" class="text-sm font-bold text-white"></p><p id="watch-game" class="text-[11px] text-slate-400"></p></div></div>
-              <span id="watch-viewers" class="text-xs text-slate-300"><i class="fa-solid fa-eye mr-1"></i> 0 viewers</span>
+              <span id="watch-viewers" class="text-xs text-slate-300"><i class="fa-solid fa-eye mr-1"></i> 0 local viewers</span>
             </div>
             <p id="watch-description" class="mt-3 text-sm leading-relaxed text-slate-400"></p>
           </div>
           <div class="flex min-h-[330px] flex-col overflow-hidden rounded-xl border border-slate-700 bg-slate-950">
-            <div class="border-b border-slate-800 px-4 py-3"><h3 class="text-sm font-bold text-white">Stream chat <span class="ml-1 text-[10px] font-normal text-slate-500">DEMO</span></h3></div>
+            <div class="border-b border-slate-800 px-4 py-3"><h3 class="text-sm font-bold text-white">Stream chat <span class="ml-1 text-[10px] font-normal text-slate-500">LOCAL</span></h3></div>
             <div id="stream-chat-messages" class="flex-1 space-y-3 overflow-y-auto p-3" aria-live="polite"></div>
             <form onsubmit="sendStreamMessage(event)" class="flex gap-2 border-t border-slate-800 p-3">
               <input id="stream-chat-input" maxlength="240" required placeholder="Say something..." class="min-w-0 flex-1 rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white">
@@ -1700,22 +1915,22 @@
 
 
 
-  <!-- Live Stream Creator Modal (demo only) -->
+  <!-- Live Stream Creator Modal -->
   <div id="stream-create-modal" class="fixed inset-0 z-[70] hidden items-center justify-center overflow-y-auto bg-slate-950/85 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="stream-create-title">
-    <form onsubmit="startDemoStream(event)" class="my-auto w-full max-w-lg space-y-4 rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl sm:p-6">
+    <form onsubmit="createStreamListing(event)" class="my-auto w-full max-w-lg space-y-4 rounded-2xl border border-slate-700 bg-slate-900 p-5 shadow-2xl sm:p-6">
       <div class="flex items-start justify-between gap-3">
-        <div><p class="text-[10px] font-bold uppercase tracking-widest text-brand-purple">Creator studio · Demo</p><h2 id="stream-create-title" class="mt-1 font-display text-xl font-black text-white">Set up your stream</h2></div>
+        <div><p class="text-[10px] font-bold uppercase tracking-widest text-brand-purple">Creator studio</p><h2 id="stream-create-title" class="mt-1 font-display text-xl font-black text-white">Set up your stream listing</h2></div>
         <button type="button" onclick="closeStreamCreator()" aria-label="Close stream creator" class="rounded-lg border border-slate-700 px-3 py-2 text-slate-300 hover:bg-slate-800"><i class="fa-solid fa-xmark"></i></button>
       </div>
-      <div class="space-y-1"><label for="demo-stream-title" class="text-xs font-semibold text-slate-300">Stream title</label><input id="demo-stream-title" maxlength="90" required placeholder="e.g. Ranked eFootball session" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white placeholder:text-slate-500"></div>
+      <div class="space-y-1"><label for="stream-create-title-input" class="text-xs font-semibold text-slate-300">Stream title</label><input id="stream-create-title-input" maxlength="90" required placeholder="e.g. Ranked eFootball session" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white placeholder:text-slate-500"></div>
       <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
-        <div class="space-y-1"><label for="demo-stream-game" class="text-xs font-semibold text-slate-300">Game</label><select id="demo-stream-game" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white"><option>eFootball</option><option>EA FC</option><option>PUBG Mobile</option><option>Mobile Legends</option><option>Free Fire</option></select></div>
-        <div class="space-y-1"><label for="demo-stream-theme" class="text-xs font-semibold text-slate-300">Thumbnail style</label><select id="demo-stream-theme" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white"><option value="from-indigo-950 via-slate-900 to-cyan-950">Neon blue</option><option value="from-violet-950 via-slate-900 to-fuchsia-950">Violet arena</option><option value="from-amber-950 via-slate-900 to-red-950">Red combat</option><option value="from-emerald-950 via-slate-900 to-teal-950">Emerald field</option></select></div>
+        <div class="space-y-1"><label for="stream-create-game" class="text-xs font-semibold text-slate-300">Game</label><select id="stream-create-game" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white"><option>eFootball</option><option>EA FC</option><option>PUBG Mobile</option><option>Mobile Legends</option><option>Free Fire</option></select></div>
+        <div class="space-y-1"><label for="stream-create-theme" class="text-xs font-semibold text-slate-300">Thumbnail style</label><select id="stream-create-theme" class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white"><option value="from-indigo-950 via-slate-900 to-cyan-950">Neon blue</option><option value="from-violet-950 via-slate-900 to-fuchsia-950">Violet arena</option><option value="from-amber-950 via-slate-900 to-red-950">Red combat</option><option value="from-emerald-950 via-slate-900 to-teal-950">Emerald field</option></select></div>
       </div>
-      <div class="space-y-1"><label for="demo-stream-description" class="text-xs font-semibold text-slate-300">Description</label><textarea id="demo-stream-description" maxlength="300" rows="3" placeholder="Tell viewers what this demo stream is about..." class="w-full resize-y rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white placeholder:text-slate-500"></textarea></div>
-      <div id="demo-stream-preview" class="flex aspect-video items-center justify-center rounded-xl border border-slate-700 bg-gradient-to-br from-indigo-950 via-slate-900 to-cyan-950"><span class="text-xs font-bold text-white/80"><i class="fa-solid fa-play mr-2"></i> Stream thumbnail preview</span></div>
-      <p class="text-[11px] leading-relaxed text-slate-400"><i class="fa-solid fa-circle-info mr-1 text-brand-purple"></i>This creates a local demo listing only. It does not capture your camera, microphone, screen, or broadcast video.</p>
-      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onclick="closeStreamCreator()" class="rounded-xl border border-slate-700 px-4 py-3 text-xs font-bold text-slate-300 hover:bg-slate-800">Cancel</button><button type="submit" class="rounded-xl bg-brand-purple px-5 py-3 text-xs font-black text-white hover:brightness-110"><i class="fa-solid fa-tower-broadcast mr-2"></i>Create demo stream</button></div>
+      <div class="space-y-1"><label for="stream-create-description" class="text-xs font-semibold text-slate-300">Description</label><textarea id="stream-create-description" maxlength="300" rows="3" placeholder="Describe your stream listing..." class="w-full resize-y rounded-xl border border-slate-700 bg-slate-950 px-3 py-3 text-sm text-white placeholder:text-slate-500"></textarea></div>
+      <div id="stream-create-thumbnail" class="flex aspect-video items-center justify-center rounded-xl border border-slate-700 bg-gradient-to-br from-indigo-950 via-slate-900 to-cyan-950"><span class="text-xs font-bold text-white/80"><i class="fa-solid fa-play mr-2"></i> Stream thumbnail</span></div>
+      <p class="text-[11px] leading-relaxed text-slate-400"><i class="fa-solid fa-circle-info mr-1 text-brand-purple"></i>This listing is saved only in this browser. Camera, microphone, and broadcast video are not connected.</p>
+      <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end"><button type="button" onclick="closeStreamCreator()" class="rounded-xl border border-slate-700 px-4 py-3 text-xs font-bold text-slate-300 hover:bg-slate-800">Cancel</button><button type="submit" class="rounded-xl bg-brand-purple px-5 py-3 text-xs font-black text-white hover:brightness-110"><i class="fa-solid fa-tower-broadcast mr-2"></i>Create listing</button></div>
     </form>
   </div>
 
@@ -1745,11 +1960,11 @@
   <!-- Edit Handles Modal -->
   <div id="edit-handles-modal" class="fixed inset-0 z-50 bg-slate-950/80 backdrop-blur-sm hidden flex items-center justify-center p-4">
     <div class="glass-card w-full max-w-sm rounded-2xl p-6 border border-slate-800 space-y-4">
-      <h3 class="font-display font-bold text-lg text-slate-100 dark:text-white light:text-slate-900">Edit Game IDs & Demo Labels</h3>
+      <h3 class="font-display font-bold text-lg text-slate-100 dark:text-white light:text-slate-900">Edit Game IDs & Payment Reference</h3>
       <div class="space-y-3">
         <div>
-          <label class="text-xs text-slate-400">Fictional demo payment label</label>
-          <input type="text" id="handle-telebirr" placeholder="DEMO-TELEBIRR" class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl p-2 text-xs text-slate-100 light:text-slate-900">
+          <label class="text-xs text-slate-400">Payment reference</label>
+          <input type="text" id="handle-telebirr" placeholder="Optional reference" class="w-full bg-slate-900 light:bg-white border border-slate-800 light:border-slate-300 rounded-xl p-2 text-xs text-slate-100 light:text-slate-900">
         </div>
         <div>
           <label class="text-xs text-slate-400">EA Sports / FIFA ID</label>
@@ -1784,10 +1999,10 @@
         rank: 7,
         bio: "Ethiopian competitive gamer from Addis Ababa. EA FC 24 and PUBG Mobile specialist targeting the Top 3 ETB prize spot!",
         handles: {
-          telebirr: "DEMO-TELEBIRR-001",
-          cbe: "DEMO-CBE-001",
-          dashen: "DEMO-DASHEN-001",
-          awash: "DEMO-AWASH-001",
+          telebirr: "TELEBIRR-001",
+          cbe: "CBE-001",
+          dashen: "DASHEN-001",
+          awash: "AWASH-001",
           ea: "Fita_ETH_99",
           pubg: "5182930419"
         },
@@ -1804,6 +2019,8 @@
           { txId: "TX-58192", gateway: "Dashen Bank / Amole", amount: "15,000 ETB", date: "01 Oct 2026", status: "Completed" }
         ]
       },
+      isAuthenticated: false,
+      authReturnTab: "home",
       currentTab: "home",
       authMode: "login",
       theme: "dark",
@@ -1824,7 +2041,7 @@
         statusText: "online • EA FC Specialist",
         unread: 1,
         messages: [
-          { sender: "them", text: "Yo Fita! Your squad is looking sharp on the leaderboard.", time: "10:14 AM" },
+          { sender: "them", text: "Yo! Your squad is looking sharp on the leaderboard.", time: "10:14 AM" },
           { sender: "them", text: "Want to queue for the weekend league tournament tonight?", time: "10:15 AM" }
         ]
       },
@@ -1856,6 +2073,43 @@
 
     let activeChatId = "c1";
 
+    const localAvatarMap = new Map([
+      ['https://images.unsplash.com/photo-1566492031773-4f4e44671857', '../unesery%20file/photo-1566492031773-4f4e44671857_98WY.avif'],
+      ['https://images.unsplash.com/photo-1535713875002-d1d0cf377fde', '../unesery%20file/photo-1535713875002-d1d0cf377fde_98WY.avif'],
+      ['https://images.unsplash.com/photo-1494790108377-be9c29b29330', '../unesery%20file/photo-1494790108377-be9c29b29330_98WY.avif'],
+      ['https://images.unsplash.com/photo-1542751371-adc38448a05e', '../unesery%20file/photo-1542751371-adc38448a05e_98WY.avif'],
+      ['https://images.unsplash.com/photo-1570295999919-56ceb5ecca61', '../unesery%20file/photo-1570295999919-56ceb5ecca61_98WY.avif'],
+      ['https://images.unsplash.com/photo-1580489944761-15a19d654956', '../unesery%20file/photo-1580489944761-15a19d654956_98WY.avif'],
+      ['https://images.unsplash.com/photo-1527980965255-d3b416303d12', '../unesery%20file/photo-1527980965255-d3b416303d12_98WY.avif'],
+      ['https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d', '../unesery%20file/photo-1507003211169-0a1dd7228f2d_98WY.avif'],
+      ['https://images.unsplash.com/photo-1534528741775-53994a69daeb', '../unesery%20file/photo-1534528741775-53994a69daeb_98WY.avif'],
+      ['https://images.unsplash.com/photo-1500648767791-00dcc994a43e', '../unesery%20file/photo-1500648767791-00dcc994a43e_98WY.avif']
+    ]);
+
+    function resolveAssetUrl(assetUrl) {
+      if (!assetUrl || typeof assetUrl !== 'string') return assetUrl;
+      const trimmed = assetUrl.trim();
+      const base = trimmed.split('?')[0].split('#')[0];
+      return localAvatarMap.get(base) || trimmed;
+    }
+
+    function normalizeAssetImages(root = document) {
+      root.querySelectorAll('img').forEach((img) => {
+        const current = img.getAttribute('src');
+        if (!current) return;
+        const next = resolveAssetUrl(current);
+        if (next !== current) img.setAttribute('src', next);
+      });
+    }
+
+    const imageObserver = new MutationObserver(() => normalizeAssetImages());
+    imageObserver.observe(document.body, {
+      childList: true,
+      subtree: true,
+      attributes: true,
+      attributeFilter: ['src']
+    });
+
     function getProfileUser() {
       return appState.profileUser || appState.currentUser;
     }
@@ -1876,10 +2130,10 @@
         rank: player.rank || 1,
         bio: `${player.gamertag} is a competitive Ethiopian gamer focused on high-pressure matches and regional tournament battles.`,
         handles: {
-          telebirr: "DEMO-TELEBIRR",
-          cbe: "DEMO-CBE",
+          telebirr: "TELEBIRR",
+          cbe: "CBE",
           ea: `${player.gamertag}_ID`,
-          pubg: "DEMO-PUBG-ID"
+          pubg: "PUBG-ID"
         },
         playingGames: normalized.map((name, index) => ({
           name,
@@ -1896,11 +2150,21 @@
       return String(value || '').trim().toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
     }
 
+    function findPlayerByIdentifier(identifier) {
+      const target = profileSlug(identifier);
+      if (!target) return null;
+
+      const candidates = [...leaderboardData, ...competitorsData];
+      return candidates.find(player => profileSlug(player.gamertag) === target)
+        || (profileSlug(appState.currentUser.gamertag) === target ? appState.currentUser : null);
+    }
+
     function openPlayerProfile(player, options = {}) {
+      if (typeof player === 'string') player = findPlayerByIdentifier(player);
       if (!player) return;
 
       // Keep the signed-in user's private account page separate.
-      if (String(player.gamertag || '').toLowerCase() === String(appState.currentUser.gamertag || '').toLowerCase()) {
+      if (appState.isAuthenticated && String(player.gamertag || '').toLowerCase() === String(appState.currentUser.gamertag || '').toLowerCase()) {
         appState.profileUser = null;
         const url = new URL(window.location.href);
         url.searchParams.delete('profile');
@@ -1923,7 +2187,7 @@
       const requested = new URLSearchParams(window.location.search).get('profile');
       if (!requested) return false;
       const target = profileSlug(requested);
-      const player = leaderboardData.find(item => profileSlug(item.gamertag) === target);
+      const player = findPlayerByIdentifier(target);
       if (!player) {
         showToast('That player profile could not be found.');
         return false;
@@ -1987,9 +2251,9 @@
         });
       }
 
-      if (addBtn) {
-        addBtn.onclick = () => showToast(`Friend request sent to ${name}!`);
-      }
+      if (addBtn) addBtn.onclick = () => {
+        if (requireAccount('send a friend request')) showToast(`Friend request sent to ${name}!`);
+      };
     }
 
     function backToMyProfile() {
@@ -2063,10 +2327,10 @@
     };
 
     const tournamentsData = [
-      { title: "Addis EA FC 24 Championship", game: "EA FC 24", genre: "Sports", entry: "Free demo entry", prizePool: "50,000 ETB", pointsReward: "+500 PTS", status: "Registration Open", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500&auto=format&fit=crop&q=80" },
-      { title: "Ethiopian PUBG Mobile Showdown", game: "PUBG Mobile", genre: "Battle Royale", entry: "Demo entry", prizePool: "60,000 ETB", pointsReward: "+750 PTS", status: "Live Now", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&auto=format&fit=crop&q=80" },
+      { title: "Addis EA FC 24 Championship", game: "EA FC 24", genre: "Sports", entry: "Free entry", prizePool: "50,000 ETB", pointsReward: "+500 PTS", status: "Registration Open", image: "https://images.unsplash.com/photo-1511512578047-dfb367046420?w=500&auto=format&fit=crop&q=80" },
+      { title: "Ethiopian PUBG Mobile Showdown", game: "PUBG Mobile", genre: "Battle Royale", entry: "Open entry", prizePool: "60,000 ETB", pointsReward: "+750 PTS", status: "Live Now", image: "https://images.unsplash.com/photo-1542751371-adc38448a05e?w=500&auto=format&fit=crop&q=80" },
       { title: "Hawassa COD Mobile Battle", game: "COD Mobile", genre: "FPS", entry: "Free", prizePool: "25,000 ETB", pointsReward: "+350 PTS", status: "Starts Tomorrow", image: "https://images.unsplash.com/photo-1538481199705-c710c4e965fc?w=500&auto=format&fit=crop&q=80" },
-      { title: "eFootball Mobile Regional Cup", game: "eFootball 2024", genre: "Sports", entry: "Demo entry", prizePool: "15,000 ETB", pointsReward: "+300 PTS", status: "Registration Open", image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500&auto=format&fit=crop&q=80" }
+      { title: "eFootball Mobile Regional Cup", game: "eFootball 2024", genre: "Sports", entry: "Open entry", prizePool: "15,000 ETB", pointsReward: "+300 PTS", status: "Registration Open", image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?w=500&auto=format&fit=crop&q=80" }
     ];
 
     const competitorsData = [
@@ -2092,8 +2356,20 @@
 
       if (isClosed) {
         menu.classList.remove('hidden');
+        const selectedId = menuId.replace('-menu', '-selected');
+        const selectedValue = document.getElementById(selectedId)?.textContent.trim() || '';
+        syncDropdownSelection(menuId, selectedValue);
         if (arrow) arrow.style.transform = 'rotate(180deg)';
       }
+    }
+
+    function syncDropdownSelection(menuId, selectedValue) {
+      const menu = document.getElementById(menuId);
+      if (!menu) return;
+
+      menu.querySelectorAll('.custom-dropdown-option').forEach(option => {
+        option.classList.toggle('is-selected', option.textContent.trim() === selectedValue);
+      });
     }
 
     function selectGameOption(title) {
@@ -2101,6 +2377,7 @@
       document.getElementById('game-dropdown-selected').innerText = title;
       document.getElementById('game-dropdown-menu').classList.add('hidden');
       document.getElementById('game-dropdown-arrow').style.transform = 'rotate(0deg)';
+      syncDropdownSelection('game-dropdown-menu', title);
       renderLeaderboard();
     }
 
@@ -2109,6 +2386,7 @@
       document.getElementById('gateway-dropdown-selected').innerText = gateway;
       document.getElementById('gateway-dropdown-menu').classList.add('hidden');
       document.getElementById('gateway-dropdown-arrow').style.transform = 'rotate(0deg)';
+      syncDropdownSelection('gateway-dropdown-menu', gateway);
     }
 
     function selectSortOption(sortKey, label) {
@@ -2116,6 +2394,7 @@
       document.getElementById('sort-dropdown-selected').innerText = label;
       document.getElementById('sort-dropdown-menu').classList.add('hidden');
       document.getElementById('sort-dropdown-arrow').style.transform = 'rotate(0deg)';
+      syncDropdownSelection('sort-dropdown-menu', label);
       renderPlayers();
     }
 
@@ -2173,7 +2452,87 @@
       }
     }
 
+    function openAuth(mode = 'login', message = '') {
+      if (appState.currentTab !== 'auth') {
+        appState.authReturnTab = appState.currentTab;
+      }
+      const context = document.getElementById('auth-context');
+      if (context) {
+        context.textContent = message;
+        context.classList.toggle('hidden', !message);
+      }
+      toggleAuthTab(mode);
+      navigateTo('auth');
+    }
+
+    function requireAccount(action) {
+      if (appState.isAuthenticated) return true;
+      openAuth('signup', `Sign in or create an account to ${action}.`);
+      return false;
+    }
+
+    function returnToBrowsing() {
+      const returnTab = appState.authReturnTab || 'home';
+      const context = document.getElementById('auth-context');
+      if (context) {
+        context.textContent = '';
+        context.classList.add('hidden');
+      }
+      appState.authReturnTab = 'home';
+      navigateTo(returnTab === 'auth' ? 'home' : returnTab);
+    }
+
+    function handleAccountButton() {
+      if (appState.isAuthenticated) {
+        appState.isAuthenticated = false;
+        appState.profileUser = null;
+        appState.authMode = 'login';
+        updateAuthUI();
+        renderLeaderboard();
+        navigateTo('home');
+        showToast('You are browsing Ankro as a guest.');
+      } else {
+        openAuth('login');
+      }
+    }
+
+    function updateAuthUI() {
+      const authenticated = appState.isAuthenticated;
+      const headerName = document.getElementById('header-gamertag');
+      const headerAvatar = document.getElementById('header-avatar');
+      const accountButtonText = document.getElementById('auth-btn-text');
+      const accountButtonIcon = document.getElementById('auth-btn-icon');
+
+      if (headerName) headerName.textContent = authenticated ? appState.currentUser.gamertag : 'Guest explorer';
+      if (headerAvatar) {
+        headerAvatar.src = authenticated ? appState.currentUser.avatar : 'favicon.svg';
+        headerAvatar.alt = authenticated ? `${appState.currentUser.gamertag} avatar` : 'Guest profile';
+      }
+      if (accountButtonText) accountButtonText.textContent = authenticated ? 'Sign out' : 'Sign in';
+      if (accountButtonIcon) accountButtonIcon.className = `fa-solid ${authenticated ? 'fa-right-from-bracket' : 'fa-user-plus'} text-brand-cyan dark:text-cyan-400 light:text-cyan-700`;
+
+      document.getElementById('header-status-dot')?.classList.toggle('hidden', !authenticated);
+      document.getElementById('header-account-badge')?.classList.toggle('hidden', !authenticated);
+      document.getElementById('header-account-progress')?.classList.toggle('hidden', !authenticated);
+      document.getElementById('header-account-progress')?.classList.toggle('flex', authenticated);
+      const balanceButton = document.getElementById('header-balance-btn');
+      const showBalance = authenticated && window.matchMedia('(min-width: 640px)').matches;
+      balanceButton?.classList.toggle('hidden', !showBalance);
+      balanceButton?.classList.toggle('flex', showBalance);
+
+      document.getElementById('profile-guest-prompt')?.classList.toggle('hidden', authenticated);
+      document.getElementById('profile-account-content')?.classList.toggle('hidden', !authenticated);
+      document.getElementById('cashout-guest-prompt')?.classList.toggle('hidden', authenticated);
+      document.getElementById('cashout-account-content')?.classList.toggle('hidden', !authenticated);
+      document.getElementById('tournament-guest-notice')?.classList.toggle('hidden', authenticated);
+      document.getElementById('live-guest-notice')?.classList.toggle('hidden', authenticated);
+    }
+
+    window.addEventListener('resize', updateAuthUI);
+
     // --- Core Navigation Handler ---
+    let pendingNavigationTimer = null;
+
     function navigateTo(tabName) {
       appState.currentTab = tabName;
       if (!['player-profile'].includes(tabName) && new URLSearchParams(window.location.search).has('profile')) {
@@ -2183,32 +2542,55 @@
       }
       if (tabName === 'streams') renderStreams();
 
-      document.querySelectorAll('.view-panel').forEach(panel => {
-        panel.classList.add('hidden');
-      });
+      const currentPanel = document.querySelector('.view-panel:not(.hidden)');
       const activePanel = document.getElementById(`view-${tabName}`);
-      if (activePanel) {
-        activePanel.classList.remove('hidden');
-      }
-
-      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
-        const isLight = document.documentElement.classList.contains('light');
-        if (btn.getAttribute('data-target') === tabName) {
-          btn.className = `nav-tab-btn active flex flex-col items-center gap-1 ${
-            isLight ? 'text-purple-700' : 'text-brand-purple'
-          } transition-colors py-1 px-3 rounded-xl`;
-        } else {
-          btn.className = `nav-tab-btn flex flex-col items-center gap-1 ${
-            isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-slate-200'
-          } transition-colors py-1 px-3 rounded-xl`;
+      const updateView = () => {
+        document.querySelectorAll('.view-panel').forEach(panel => {
+          panel.classList.add('hidden');
+          panel.classList.remove('is-exiting');
+        });
+        if (activePanel) {
+          activePanel.classList.remove('hidden');
         }
-      });
 
-      if (window.innerWidth < 768) {
-        toggleMobileMenu(false);
+        document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+          const isLight = document.documentElement.classList.contains('light');
+          if (btn.getAttribute('data-target') === tabName) {
+            btn.className = `nav-tab-btn active flex flex-col items-center gap-1 ${
+              isLight ? 'text-purple-700' : 'text-brand-purple'
+            } transition-colors py-1 px-3 rounded-xl`;
+          } else {
+            btn.className = `nav-tab-btn flex flex-col items-center gap-1 ${
+              isLight ? 'text-slate-600 hover:text-slate-900' : 'text-slate-400 hover:text-slate-200'
+            } transition-colors py-1 px-3 rounded-xl`;
+          }
+        });
+
+        if (window.innerWidth < 768) {
+          toggleMobileMenu(false);
+        }
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      };
+
+      if (pendingNavigationTimer !== null) {
+        window.clearTimeout(pendingNavigationTimer);
+        pendingNavigationTimer = null;
+        updateView();
+        return;
       }
 
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReducedMotion && currentPanel && activePanel && currentPanel !== activePanel) {
+        currentPanel.classList.add('is-exiting');
+        pendingNavigationTimer = window.setTimeout(() => {
+          pendingNavigationTimer = null;
+          updateView();
+        }, 140);
+        return;
+      }
+
+      updateView();
     }
 
     function toggleMobileMenu(forceState) {
@@ -2303,7 +2685,7 @@
         div.innerHTML = `
           <div class="bubble">
             ${msg.text}
-            <span class="chat-meta">${msg.time} ${isOut ? '<i class="fa-solid fa-check-double text-cyan-300"></i>' : ''}</span>
+            <span class="chat-meta">${msg.time} ${isOut ? '<i class="fa-solid fa-check-double text-green-400"></i>' : ''}</span>
           </div>
         `;
         stream.appendChild(div);
@@ -2313,6 +2695,7 @@
 
     function handleSendMessage(event) {
       event.preventDefault();
+      if (!requireAccount('send messages')) return;
       const input = document.getElementById('chat-input');
       if (!input) return;
 
@@ -2371,7 +2754,7 @@
           </div>
           <div class="pt-2 border-t border-slate-800 light:border-slate-300">
             <span class="inline-block px-3 py-1 rounded-lg bg-slate-800 light:bg-slate-200 text-slate-200 light:text-slate-900 text-xs font-bold">
-              DEMO PRIZE: ${top2.prize}
+              ILLUSTRATIVE PRIZE: ${top2.prize}
             </span>
           </div>
         </div>
@@ -2391,7 +2774,7 @@
           </div>
           <div class="pt-2 border-t border-slate-800 light:border-slate-300">
             <span class="inline-block px-4 py-1.5 rounded-xl bg-brand-gold/20 light:bg-amber-100 text-brand-gold dark:text-amber-300 light:text-amber-900 text-xs font-black border border-brand-gold/40">
-              DEMO PRIZE: ${top1.prize}
+              ILLUSTRATIVE PRIZE: ${top1.prize}
             </span>
           </div>
         </div>
@@ -2408,7 +2791,7 @@
           </div>
           <div class="pt-2 border-t border-slate-800 light:border-slate-300">
             <span class="inline-block px-3 py-1 rounded-lg bg-slate-800 light:bg-slate-200 text-slate-200 light:text-slate-900 text-xs font-bold">
-              DEMO PRIZE: ${top3.prize}
+              ILLUSTRATIVE PRIZE: ${top3.prize}
             </span>
           </div>
         </div>
@@ -2418,7 +2801,7 @@
       const ranks4to10 = gameData.slice(3, 10);
 
       ranks4to10.forEach(player => {
-        const isUser = player.isCurrent;
+        const isUser = appState.isAuthenticated && player.gamertag === appState.currentUser.gamertag;
         const row = document.createElement('div');
         row.className = `glass-card p-3.5 rounded-xl flex items-center justify-between gap-4 border ${
           isUser ? 'border-brand-purple bg-brand-purple/10 light:bg-purple-50' : 'border-slate-800 light:border-slate-300'
@@ -2434,7 +2817,7 @@
                 ${player.gamertag}
                 ${isUser ? '<span class="bg-brand-purple text-white text-[10px] font-black px-1.5 py-0.2 rounded">YOU</span>' : ''}
               </div>
-              <span class="text-[11px] text-brand-emerald dark:text-emerald-400 light:text-emerald-700 font-bold"><i class="fa-solid fa-circle-check text-[9px]"></i> ${player.status}</span>
+              <span class="text-[11px] text-brand-emerald dark:text-emerald-400 light:text-emerald-700 font-bold"><i class="fa-solid fa-circle-check text-green-400 text-[9px]"></i> ${player.status}</span>
             </div>
           </div>
 
@@ -2446,6 +2829,13 @@
         listContainer.appendChild(row);
       });
 
+      if (!appState.isAuthenticated) {
+        userBanner.classList.add('hidden');
+        userBanner.replaceChildren();
+        return;
+      }
+
+      userBanner.classList.remove('hidden');
       const currentUserGameEntry = gameData.find(player => player.gamertag === appState.currentUser.gamertag) || {
         rank: appState.currentUser.rank,
         points: appState.currentUser.points,
@@ -2487,13 +2877,15 @@
       if (document.getElementById('profile-email')) document.getElementById('profile-email').innerText = profileUser.email;
       if (document.getElementById('header-points')) document.getElementById('header-points').innerText = profileUser.points.toLocaleString();
       if (document.getElementById('profile-balance')) document.getElementById('profile-balance').innerText = profileUser.balance.toLocaleString();
-      if (document.getElementById('header-balance')) document.getElementById('header-balance').innerText = `DEMO · ${profileUser.balance.toLocaleString()} ETB`;
+      if (document.getElementById('header-balance')) document.getElementById('header-balance').innerText = `WALLET · ${profileUser.balance.toLocaleString()} ETB`;
       if (document.getElementById('profile-rank')) document.getElementById('profile-rank').innerText = profileUser.rank;
       if (document.getElementById('bio-text')) document.getElementById('bio-text').innerText = `"${profileUser.bio}"`;
 
       const bioEditBox = document.getElementById('bio-edit-box');
+      const bioText = document.getElementById('bio-text');
       const editBioBtn = document.getElementById('edit-bio-btn');
       if (bioEditBox) bioEditBox.classList.add('hidden');
+      if (bioText) bioText.classList.remove('hidden');
       if (editBioBtn) editBioBtn.style.display = isOwnProfile ? 'inline-flex' : 'none';
 
       const cashoutBtn = document.querySelector('#view-profile button[onclick="navigateTo(\'cashout\')"]');
@@ -2529,7 +2921,7 @@
             <div class="font-bold text-xs text-slate-100 dark:text-white light:text-slate-900 truncate">${game.name}</div>
             <div class="text-[10px] text-slate-400 light:text-slate-600 truncate">${game.category}</div>
           </div>
-          ${isOwnProfile ? `<button onclick="removeGame(${index})" class="opacity-0 group-hover:opacity-100 text-slate-500 hover:text-slate-300 text-xs transition-opacity"><i class="fa-solid fa-xmark"></i></button>` : ''}
+          ${isOwnProfile ? `<button type="button" aria-label="Remove ${safeText(game.name)} from profile" onclick="removeGame(${index})" class="text-slate-400 hover:text-red-400 sm:opacity-0 sm:group-hover:opacity-100 sm:group-focus-within:opacity-100 text-xs transition-opacity"><i class="fa-solid fa-xmark"></i></button>` : ''}
         `;
         gamesList.appendChild(item);
       });
@@ -2574,7 +2966,7 @@
           <div class="flex items-center justify-between text-[10px] text-slate-400 light:text-slate-600">
             <span>${tx.txId} • ${tx.date}</span>
             <span class="${isCompleted ? 'text-brand-emerald' : 'text-brand-gold'} font-bold flex items-center gap-1">
-              <i class="fa-solid ${isCompleted ? 'fa-circle-check' : 'fa-clock'} text-[9px]"></i> ${tx.status}
+              <i class="fa-solid ${isCompleted ? 'fa-circle-check text-green-400' : 'fa-clock'} text-[9px]"></i> ${tx.status}
             </span>
           </div>
         `;
@@ -2588,34 +2980,35 @@
 
     function handleCashoutSubmit(event) {
       event.preventDefault();
+      if (!requireAccount('submit a wallet request')) return;
       const amountInput = document.getElementById('cashout-amount');
       const amt = Number(amountInput?.value);
-      const gateway = appState.selectedGateway || 'Demo method';
+      const gateway = appState.selectedGateway || 'Payment method';
 
       if (!Number.isFinite(amt) || amt < 100) {
-        showToast("Enter a demo amount of at least 100 ETB.");
+        showToast("Enter an amount of at least 100 ETB.");
         return;
       }
       if (amt > appState.currentUser.balance) {
-        showToast("The demo balance is not sufficient for this simulated request.");
+        showToast("The available balance is not sufficient for this request.");
         return;
       }
 
-      // Local prototype bookkeeping only. No payment provider is contacted.
+      // Requests are recorded in the current page; no payment provider is contacted.
       appState.currentUser.balance -= amt;
       appState.currentUser.pendingBalance += amt;
       appState.currentUser.transactions.unshift({
-        txId: `DEMO-${Math.floor(10000 + Math.random() * 90000)}`,
-        gateway: `DEMO · ${gateway}`,
+        txId: `ANK-${Math.floor(10000 + Math.random() * 90000)}`,
+        gateway,
         amount: `${amt.toLocaleString()} ETB`,
         date: "Just Now",
-        status: "Simulated"
+        status: "Local record"
       });
 
       renderCashout();
       renderProfile();
       document.getElementById('cashout-form')?.reset();
-      showToast(`Demo request for ${amt.toLocaleString()} ETB created locally. No money was transferred.`);
+      showToast(`Request for ${amt.toLocaleString()} ETB recorded in this browser. No money was transferred.`);
     }
 
     // --- Render Tournaments Grid ---
@@ -2637,7 +3030,7 @@
                 ${t.status}
               </span>
               <span class="absolute bottom-2 right-3 font-display font-black text-base text-brand-gold bg-slate-950/80 px-2 py-0.5 rounded-lg">
-                DEMO · ${t.prizePool}
+                ILLUSTRATIVE · ${t.prizePool}
               </span>
             </div>
 
@@ -2656,8 +3049,8 @@
 
           <div class="p-4 pt-0 space-y-2">
             <div class="grid grid-cols-2 gap-2">
-              <button onclick="watchTournamentBroadcast('${safeText(t.title)}')" class="rounded-xl border border-red-500/40 bg-red-500/10 px-2 py-2.5 text-[10px] font-black text-red-300 hover:bg-red-500/20"><i class="fa-solid fa-circle-play mr-1"></i> WATCH STREAM</button>
-              <button onclick="hostTournamentBroadcast('${safeText(t.title)}','${safeText(t.game)}')" class="rounded-xl border border-slate-700 px-2 py-2.5 text-[10px] font-black text-slate-200 hover:border-brand-purple hover:text-white"><i class="fa-solid fa-tower-broadcast mr-1"></i> HOST STREAM</button>
+              <button onclick="watchTournamentBroadcast('${safeText(t.title)}')" class="rounded-xl border border-red-500/40 bg-red-500/10 px-2 py-2.5 text-[10px] font-black text-red-300 hover:bg-red-500/20"><i class="fa-solid fa-circle-play mr-1"></i> VIEW LISTING</button>
+              <button onclick="hostTournamentBroadcast('${safeText(t.title)}','${safeText(t.game)}')" class="rounded-xl border border-slate-700 px-2 py-2.5 text-[10px] font-black text-slate-200 hover:border-brand-purple hover:text-white"><i class="fa-solid fa-tower-broadcast mr-1"></i> CREATE LISTING</button>
             </div>
             <button onclick="joinTournament('${safeText(t.title)}')" class="w-full py-2.5 rounded-xl bg-brand-purple hover:bg-purple-700 text-white font-display font-black text-xs transition-colors">JOIN TOURNAMENT</button>
           </div>
@@ -2676,7 +3069,7 @@
               <img src="${t.image}" class="w-12 h-12 rounded-lg object-cover border border-slate-700">
               <div>
                 <h4 class="font-bold text-sm text-slate-100 dark:text-white light:text-slate-900">${t.title}</h4>
-                <div class="text-xs text-slate-400 light:text-slate-600">${t.game} • <span class="text-brand-gold font-bold">DEMO · ${t.prizePool}</span></div>
+                <div class="text-xs text-slate-400 light:text-slate-600">${t.game} • <span class="text-brand-gold font-bold">ILLUSTRATIVE · ${t.prizePool}</span></div>
               </div>
             </div>
             <button onclick="navigateTo('tournaments')" class="px-3 py-1.5 rounded-lg bg-brand-purple text-white font-bold text-xs">
@@ -2695,8 +3088,8 @@
       const grid = document.getElementById('players-grid');
       grid.innerHTML = '';
 
-      let filtered = competitorsData.filter(p => 
-        p.gamertag.toLowerCase().includes(searchVal) || 
+      let filtered = competitorsData.filter(p =>
+        p.gamertag.toLowerCase().includes(searchVal) ||
         (p.games && p.games.toLowerCase().includes(searchVal))
       );
 
@@ -2732,7 +3125,7 @@
           </div>
 
           <div class="flex gap-2">
-            <button onclick="showToast('Friend request sent to ${p.gamertag}!')" class="flex-1 py-1.5 rounded-lg bg-slate-800 light:bg-slate-200 text-xs font-semibold text-slate-200 light:text-slate-800">
+            <button onclick="if (requireAccount('send a friend request')) showToast('Friend request sent to ${p.gamertag}!')" class="flex-1 py-1.5 rounded-lg bg-slate-800 light:bg-slate-200 text-xs font-semibold text-slate-200 light:text-slate-800">
               <i class="fa-solid fa-user-plus mr-1 text-brand-purple"></i> Add
             </button>
             <button onclick="openPlayerProfile(${JSON.stringify(p).replace(/"/g, '&quot;')})" class="flex-1 py-1.5 rounded-lg bg-brand-purple/20 border border-brand-purple/40 text-xs font-bold text-brand-purple">
@@ -2747,27 +3140,27 @@
     function renderTournamentBroadcasts() {
       const host = document.getElementById('tournament-broadcast-list');
       if (!host) return;
-      const linked = demoStreams.filter(stream => stream.tournamentTitle && stream.status === 'live');
+      const linked = streamListings.filter(stream => stream.tournamentTitle && stream.status === 'live');
       host.replaceChildren();
       if (!linked.length) {
         const empty = document.createElement('p');
         empty.className = 'col-span-full rounded-xl border border-dashed border-slate-700 p-5 text-center text-xs text-slate-400';
-        empty.textContent = 'No tournament broadcasts are live right now. You can host a demo stream from any tournament card.';
+        empty.textContent = 'No tournament stream listings are available right now. You can create a listing from any tournament card.';
         host.appendChild(empty);
         return;
       }
       linked.forEach(stream => {
         const item = document.createElement('article');
         item.className = 'flex min-w-0 items-center gap-3 rounded-xl border border-slate-700/80 bg-slate-950/50 p-3';
-        item.innerHTML = `<div class="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${safeText(stream.theme)}"><i class="fa-solid fa-tower-broadcast text-xl text-white"></i></div><div class="min-w-0 flex-1"><p class="truncate text-xs font-bold text-white">${safeText(stream.tournamentTitle)}</p><p class="truncate text-[10px] text-slate-400">${safeText(stream.title)} · ${safeText(stream.streamer)}</p><span class="mt-1 inline-flex items-center gap-1 text-[9px] font-black text-red-400"><span class="h-1.5 w-1.5 rounded-full bg-red-500"></span> LIVE · DEMO</span></div><button onclick="navigateTo('streams');openStream('${safeText(stream.id)}')" class="shrink-0 rounded-lg bg-red-600 px-3 py-2 text-[10px] font-black text-white hover:bg-red-500">WATCH</button>`;
+        item.innerHTML = `<div class="flex h-12 w-16 shrink-0 items-center justify-center rounded-lg bg-gradient-to-br ${safeText(stream.theme)}"><i class="fa-solid fa-tower-broadcast text-xl text-white"></i></div><div class="min-w-0 flex-1"><p class="truncate text-xs font-bold text-white">${safeText(stream.tournamentTitle)}</p><p class="truncate text-[10px] text-slate-400">${safeText(stream.title)} · ${safeText(stream.streamer)}</p><span class="mt-1 inline-flex items-center gap-1 text-[9px] font-black text-slate-300">COMMUNITY LISTING</span></div><button onclick="navigateTo('streams');openStream('${safeText(stream.id)}')" class="shrink-0 rounded-lg bg-red-600 px-3 py-2 text-[10px] font-black text-white hover:bg-red-500">VIEW</button>`;
         host.appendChild(item);
       });
     }
 
     function watchTournamentBroadcast(title) {
-      const matches = demoStreams.filter(stream => stream.tournamentTitle === title && stream.status === 'live');
+      const matches = streamListings.filter(stream => stream.tournamentTitle === title && stream.status === 'live');
       if (!matches.length) {
-        showToast('No live demo broadcast for this tournament yet. Use HOST STREAM to create one.');
+        showToast('No stream listing is available for this tournament yet. Create one from its listing card.');
         return;
       }
       navigateTo('streams');
@@ -2775,20 +3168,21 @@
     }
 
     function hostTournamentBroadcast(title, game) {
+      if (!requireAccount('create a tournament stream listing')) return;
       const gameMap = {'EA FC 24':'EA FC','eFootball 2024':'eFootball','COD Mobile':'Free Fire','PUBG Mobile':'PUBG Mobile'};
       const stream = {
         id:`tournament-stream-${Date.now()}`, title:`${title} · Live Match Coverage`,
-        streamer:appState.currentUser.gamertag || 'Demo Host', game:gameMap[game] || game,
+        streamer:appState.currentUser.gamertag || 'Community Host', game:gameMap[game] || game,
         viewers:0, avatar:appState.currentUser.avatar,
-        description:`A tournament-linked demo broadcast for ${title}. Follow the match, view the simulated chat, and enjoy the community coverage.`,
+        description:`A tournament-linked stream listing for ${title}. Follow the match and join the community conversation.`,
         theme:'from-red-950 via-slate-900 to-indigo-950', status:'live', own:true, tournamentTitle:title
       };
-      demoStreams.unshift(stream);
+      streamListings.unshift(stream);
       renderStreams();
       renderTournamentBroadcasts();
       navigateTo('streams');
       openStream(stream.id);
-      showToast('Tournament demo broadcast created. No live video is being transmitted.');
+      showToast('Tournament stream listing created in this browser. No live video is being transmitted.');
     }
 
     function filterTournaments(category) {
@@ -2819,16 +3213,16 @@
         signupTab.className = "flex-1 py-2 rounded-lg text-xs sm:text-sm font-display font-bold transition-all bg-brand-purple text-white";
         loginTab.className = "flex-1 py-2 rounded-lg text-xs sm:text-sm font-display font-bold text-slate-400 light:text-slate-600 hover:text-slate-200 transition-all";
         gamertagField.classList.remove('hidden');
-        title.innerText = "CREATE ETHIOPIA ACCOUNT";
-        subtitle.innerText = "Create a fictional demo profile. No real account or payment details are needed.";
+        title.innerText = "CREATE ACCOUNT";
+        subtitle.innerText = "Create an Ankro account to manage your profile and join competitions.";
         submitBtn.innerText = "SIGN UP & START PLAYING";
       } else {
         loginTab.className = "flex-1 py-2 rounded-lg text-xs sm:text-sm font-display font-bold transition-all bg-brand-purple text-white";
         signupTab.className = "flex-1 py-2 rounded-lg text-xs sm:text-sm font-display font-bold text-slate-400 light:text-slate-600 hover:text-slate-200 transition-all";
         gamertagField.classList.add('hidden');
         title.innerText = "WELCOME BACK, GAMER";
-        subtitle.innerText = "Choose a demo username or email to preview the account experience.";
-        submitBtn.innerText = "LOGIN TO NEXUS";
+        subtitle.innerText = "Sign in to continue to your Ankro account.";
+        submitBtn.innerText = "LOGIN TO ANKRO";
       }
     }
 
@@ -2837,24 +3231,31 @@
       const email = document.getElementById('auth-email').value;
       const tag = document.getElementById('auth-gamertag').value;
 
-      if (appState.authMode === 'signup' && tag) {
-        appState.currentUser.gamertag = tag;
-      } else {
-        appState.currentUser.gamertag = "Fita";
+      if (appState.authMode === 'signup') {
+        appState.currentUser.gamertag = tag.trim() || email.trim().split('@')[0] || 'Player';
       }
       if (email) {
         appState.currentUser.email = email;
       }
 
-      document.getElementById('header-gamertag').innerText = appState.currentUser.gamertag;
-      document.getElementById('auth-btn-text').innerText = appState.currentUser.gamertag;
-
+      appState.isAuthenticated = true;
+      const returnTab = appState.authReturnTab || 'home';
+      appState.authReturnTab = 'home';
+      const context = document.getElementById('auth-context');
+      if (context) {
+        context.textContent = '';
+        context.classList.add('hidden');
+      }
+      updateAuthUI();
       renderProfile();
+      renderCashout();
+      renderLeaderboard();
       showToast(`Welcome ${appState.currentUser.gamertag}!`);
-      navigateTo('home');
+      navigateTo(returnTab === 'auth' ? 'home' : returnTab);
     }
 
     function toggleBioEdit() {
+      if (!requireAccount('edit your profile')) return;
       const box = document.getElementById('bio-edit-box');
       const text = document.getElementById('bio-text');
       const input = document.getElementById('bio-input');
@@ -2870,16 +3271,19 @@
     }
 
     function saveBio() {
+      if (!requireAccount('save profile changes')) return;
       const input = document.getElementById('bio-input').value;
       if (input.trim()) {
         appState.currentUser.bio = input.trim();
         renderProfile();
         showToast("Bio updated!");
       }
-      toggleBioEdit();
+      document.getElementById('bio-edit-box')?.classList.add('hidden');
+      document.getElementById('bio-text')?.classList.remove('hidden');
     }
 
     function triggerAvatarChange() {
+      if (!requireAccount('change your profile picture')) return;
       const urls = [
         "https://images.unsplash.com/photo-1566492031773-4f4e44671857?w=300&auto=format&fit=crop&q=80",
         "https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=300&auto=format&fit=crop&q=80",
@@ -2895,10 +3299,12 @@
     }
 
     function openAddGameModal() {
+      if (!requireAccount('manage your profile games')) return;
       document.getElementById('add-game-modal').classList.remove('hidden');
     }
 
     function saveNewGame() {
+      if (!requireAccount('manage your profile games')) return;
       const title = document.getElementById('new-game-title').value;
       const genre = document.getElementById('new-game-genre').value;
       if (title) {
@@ -2914,12 +3320,14 @@
     }
 
     function removeGame(index) {
+      if (!requireAccount('manage your profile games')) return;
       appState.currentUser.playingGames.splice(index, 1);
       renderProfile();
       showToast("Game removed.");
     }
 
     function openEditHandlesModal() {
+      if (!requireAccount('edit your linked accounts')) return;
       document.getElementById('handle-telebirr').value = appState.currentUser.handles.telebirr;
       document.getElementById('handle-ea').value = appState.currentUser.handles.ea;
       document.getElementById('handle-pubg').value = appState.currentUser.handles.pubg;
@@ -2927,6 +3335,7 @@
     }
 
     function saveHandles() {
+      if (!requireAccount('save your linked accounts')) return;
       appState.currentUser.handles.telebirr = document.getElementById('handle-telebirr').value;
       appState.currentUser.handles.ea = document.getElementById('handle-ea').value;
       appState.currentUser.handles.pubg = document.getElementById('handle-pubg').value;
@@ -2937,12 +3346,12 @@
     }
 
     function closeModal(id) {
-      document.getElementById('add-game-modal').classList.add('hidden');
-      document.getElementById('edit-handles-modal').classList.add('hidden');
+      document.getElementById(id)?.classList.add('hidden');
     }
 
     function joinTournament(title) {
-      showToast(`Demo registration confirmed for ${title}. No real entry or payment was made.`);
+      if (!requireAccount('register for a tournament')) return;
+      showToast(`Your registration request for ${title} was recorded here. No entry or payment was submitted.`);
     }
 
     function showToast(message) {
@@ -2950,7 +3359,7 @@
       const toast = document.createElement('div');
       toast.className = "glass-card border border-brand-purple text-slate-100 dark:text-white light:text-slate-900 text-xs font-semibold px-4 py-3 rounded-xl flex items-center gap-2 pointer-events-auto transition-all";
       const icon = document.createElement('i');
-      icon.className = 'fa-solid fa-circle-check text-brand-emerald text-sm';
+      icon.className = 'fa-solid fa-circle-check text-green-400 text-sm';
       const label = document.createElement('span');
       label.textContent = String(message ?? '');
       toast.append(icon, label);
@@ -2962,15 +3371,12 @@
     }
 
 
-    // =========================================================
-    // LIVE STREAM CENTER — local demonstration implementation
-    // =========================================================
-    const demoStreams = [
-      { id:'stream-1', title:'Ranked eFootball Road to Division One', streamer:'Abebe_Pro', game:'eFootball', viewers:248, avatar:'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80', description:'A community demonstration stream featuring competitive eFootball matches and tactical discussions.', theme:'from-blue-950 via-slate-900 to-indigo-950', status:'live', tournamentTitle:'Addis EA FC 24 Championship' },
-      { id:'stream-2', title:'PUBG Mobile Squad Scrims', streamer:'Selam_Sniper', game:'PUBG Mobile', viewers:186, avatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&auto=format&fit=crop&q=80', description:'A simulated squad scrim session with map strategy and team coordination.', theme:'from-amber-950 via-slate-900 to-red-950', status:'live', tournamentTitle:'Ethiopian PUBG Mobile Showdown' },
+    const streamListings = [
+      { id:'stream-1', title:'Ranked eFootball Road to Division One', streamer:'Abebe_Pro', game:'eFootball', viewers:248, avatar:'https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=120&auto=format&fit=crop&q=80', description:'Competitive eFootball matches and tactical discussions from the gaming community.', theme:'from-blue-950 via-slate-900 to-indigo-950', status:'live', tournamentTitle:'Addis EA FC 24 Championship' },
+      { id:'stream-2', title:'PUBG Mobile Squad Scrims', streamer:'Selam_Sniper', game:'PUBG Mobile', viewers:186, avatar:'https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&auto=format&fit=crop&q=80', description:'Squad scrims with map strategy and team coordination.', theme:'from-amber-950 via-slate-900 to-red-950', status:'live', tournamentTitle:'Ethiopian PUBG Mobile Showdown' },
       { id:'stream-3', title:'EA FC Weekend Challenge', streamer:'Tariku_FC', game:'EA FC', viewers:104, avatar:'https://images.unsplash.com/photo-1570295999919-56ceb5ecca61?w=120&auto=format&fit=crop&q=80', description:'Friendly EA FC challenge matches from the Ethiopian gaming community.', theme:'from-emerald-950 via-slate-900 to-teal-950', status:'live', tournamentTitle:'Addis EA FC 24 Championship' },
-      { id:'stream-4', title:'Mobile Legends Ranked Sessions', streamer:'Helen_MLBB', game:'Mobile Legends', viewers:92, avatar:'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80', description:'A local demo stream profile for Mobile Legends gameplay.', theme:'from-violet-950 via-slate-900 to-fuchsia-950', status:'live' },
-      { id:'stream-5', title:'Free Fire Training Room', streamer:'Yared_PUBG', game:'Free Fire', viewers:67, avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80', description:'Practice drills and community gameplay in a simulated broadcast.', theme:'from-orange-950 via-slate-900 to-rose-950', status:'live' }
+      { id:'stream-4', title:'Mobile Legends Ranked Sessions', streamer:'Helen_MLBB', game:'Mobile Legends', viewers:92, avatar:'https://images.unsplash.com/photo-1580489944761-15a19d654956?w=120&auto=format&fit=crop&q=80', description:'Mobile Legends gameplay and ranked match discussions.', theme:'from-violet-950 via-slate-900 to-fuchsia-950', status:'live' },
+      { id:'stream-5', title:'Free Fire Training Room', streamer:'Yared_PUBG', game:'Free Fire', viewers:67, avatar:'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&auto=format&fit=crop&q=80', description:'Practice drills and community gameplay.', theme:'from-orange-950 via-slate-900 to-rose-950', status:'live' }
     ];
     let activeStreamId = null;
     let streamChat = [];
@@ -2985,7 +3391,7 @@
       const search = (document.getElementById('stream-search')?.value || '').trim().toLowerCase();
       const filter = document.getElementById('stream-game-filter');
       const game = streamCategory !== 'all' ? streamCategory : (filter?.value || 'all');
-      const filtered = demoStreams.filter(stream => stream.status === 'live').filter(stream => {
+      const filtered = streamListings.filter(stream => stream.status === 'live').filter(stream => {
         const matchesSearch = `${stream.title} ${stream.streamer} ${stream.game}`.toLowerCase().includes(search);
         const matchesGame = game === 'all' || stream.game.toLowerCase() === game.toLowerCase();
         return matchesSearch && matchesGame;
@@ -3000,8 +3406,8 @@
       filtered.forEach(stream => {
         const card = document.createElement('article');
         card.className = 'stream-card';
-        card.innerHTML = `<button type="button" class="block w-full text-left" aria-label="Watch ${safeText(stream.title)}" onclick="openStream('${stream.id}')">
-          <div class="stream-thumb bg-gradient-to-br ${stream.theme}"><span class="stream-live-pill">● LIVE</span><span class="stream-demo-pill">DEMO</span><i class="fa-solid fa-gamepad text-5xl text-white/20"></i><span class="absolute bottom-3 left-3 z-10 text-xs font-bold text-white">${safeText(stream.game)}</span><span class="absolute bottom-3 right-3 z-10 rounded bg-black/70 px-2 py-1 text-[10px] text-white"><i class="fa-solid fa-eye mr-1"></i>${stream.viewers}</span></div>
+        card.innerHTML = `        <button type="button" class="block w-full text-left" aria-label="View listing: ${safeText(stream.title)}" onclick="openStream('${stream.id}')">
+          <div class="stream-thumb bg-gradient-to-br ${stream.theme}"><span class="stream-community-pill">COMMUNITY LISTING</span><i class="fa-solid fa-gamepad text-5xl text-white/20"></i><span class="absolute bottom-3 left-3 z-10 text-xs font-bold text-white">${safeText(stream.game)}</span><span class="absolute bottom-3 right-3 z-10 rounded bg-black/70 px-2 py-1 text-[10px] text-white"><i class="fa-solid fa-eye mr-1"></i>${stream.viewers} local</span></div>
           <div class="flex items-start gap-3 p-3"><img src="${safeText(stream.avatar)}" alt="" class="h-10 w-10 rounded-full object-cover"><div class="min-w-0 flex-1"><h3 class="line-clamp-2 text-xs font-bold leading-relaxed text-white">${safeText(stream.title)}</h3><p class="mt-1 text-[11px] text-slate-400">${safeText(stream.streamer)} · ${safeText(stream.game)}</p></div><i class="fa-solid fa-ellipsis-vertical text-slate-500"></i></div>
         </button>`;
         grid.appendChild(card);
@@ -3019,7 +3425,7 @@
     function renderStreamerList() {
       const list = document.getElementById('streamer-list');
       if (!list) return;
-      const unique = [...new Map(demoStreams.map(s => [s.streamer, s])).values()].slice(0,4);
+      const unique = [...new Map(streamListings.map(s => [s.streamer, s])).values()].slice(0,4);
       list.replaceChildren();
       unique.forEach(stream => {
         const row = document.createElement('div');
@@ -3030,13 +3436,14 @@
     }
 
     function toggleFollowStreamer(name) {
+      if (!requireAccount('follow streamers')) return;
       if (followedStreamers.has(name)) followedStreamers.delete(name); else followedStreamers.add(name);
       renderStreamerList();
-      showToast(followedStreamers.has(name) ? `Following ${name} in this demo.` : `Unfollowed ${name}.`);
+      showToast(followedStreamers.has(name) ? `Following ${name}.` : `Unfollowed ${name}.`);
     }
 
     function openStream(id) {
-      const stream = demoStreams.find(item => item.id === id);
+      const stream = streamListings.find(item => item.id === id);
       if (!stream) return;
       activeStreamId = id;
       const panel = document.getElementById('stream-watch-panel');
@@ -3045,12 +3452,13 @@
       document.getElementById('watch-avatar').src = stream.avatar;
       document.getElementById('watch-avatar').alt = `${stream.streamer} avatar`;
       document.getElementById('watch-streamer').textContent = stream.streamer;
-      document.getElementById('watch-game').textContent = `${stream.game} · Demo broadcast${stream.tournamentTitle ? ' · ' + stream.tournamentTitle : ''}`;
-      document.getElementById('watch-viewers').innerHTML = `<i class="fa-solid fa-eye mr-1"></i> ${stream.viewers} demo viewers`;
+      document.getElementById('watch-game').textContent = `${stream.game}${stream.tournamentTitle ? ' · ' + stream.tournamentTitle : ''}`;
+      document.getElementById('watch-viewers').innerHTML = `<i class="fa-solid fa-eye mr-1"></i> ${stream.viewers} local viewers`;
       document.getElementById('watch-description').textContent = stream.description;
-      document.getElementById('watch-status').textContent = stream.status === 'live' ? 'LIVE · DEMO' : 'ENDED · DEMO';
+      document.getElementById('watch-status').textContent = stream.status === 'live' ? 'LISTING · VIDEO OFFLINE' : 'LISTING ENDED';
+      document.getElementById('end-stream-btn')?.classList.toggle('hidden', !(appState.isAuthenticated && stream.own));
       streamChat = [
-        {name:'System', text:'Welcome to the demo stream chat.'},
+        {name:'System', text:'Welcome to the stream chat.'},
         {name:'Abebe_Pro', text:'Good luck everyone!'},
         {name:'Selam_Sniper', text:'Let us enjoy the matches.'}
       ];
@@ -3083,6 +3491,7 @@
 
     function sendStreamMessage(event) {
       event.preventDefault();
+      if (!requireAccount('send stream chat messages')) return;
       const input = document.getElementById('stream-chat-input');
       const text = input?.value.trim();
       if (!text || !activeStreamId) return;
@@ -3092,10 +3501,11 @@
     }
 
     function openStreamCreator() {
+      if (!requireAccount('create a stream listing')) return;
       const modal = document.getElementById('stream-create-modal');
       modal?.classList.remove('hidden');
       modal?.classList.add('flex');
-      document.getElementById('demo-stream-title')?.focus();
+      document.getElementById('stream-create-title-input')?.focus();
     }
 
     function closeStreamCreator() {
@@ -3104,45 +3514,49 @@
       modal?.classList.remove('flex');
     }
 
-    function startDemoStream(event) {
+    function createStreamListing(event) {
       event.preventDefault();
-      const title = document.getElementById('demo-stream-title')?.value.trim().slice(0,90);
-      const game = document.getElementById('demo-stream-game')?.value || 'eFootball';
-      const description = document.getElementById('demo-stream-description')?.value.trim().slice(0,300);
-      const theme = document.getElementById('demo-stream-theme')?.value || 'from-indigo-950 via-slate-900 to-cyan-950';
+      if (!requireAccount('create a stream listing')) return;
+      const title = document.getElementById('stream-create-title-input')?.value.trim().slice(0,90);
+      const game = document.getElementById('stream-create-game')?.value || 'eFootball';
+      const description = document.getElementById('stream-create-description')?.value.trim().slice(0,300);
+      const theme = document.getElementById('stream-create-theme')?.value || 'from-indigo-950 via-slate-900 to-cyan-950';
       if (!title) { showToast('Add a stream title first.'); return; }
       const stream = {
-        id:`stream-${Date.now()}`, title, streamer:appState.currentUser.gamertag || 'Demo Player',
+        id:`stream-${Date.now()}`, title, streamer:appState.currentUser.gamertag || 'Community Player',
         game, viewers:0, avatar:appState.currentUser.avatar,
-        description:description || 'A locally simulated community stream created for the website demonstration.',
+        description:description || 'A community stream listing.',
         theme, status:'live', own:true
       };
-      demoStreams.unshift(stream);
+      streamListings.unshift(stream);
       document.getElementById('stream-create-modal')?.querySelector('form')?.reset();
       closeStreamCreator();
       renderStreams();
       renderTournamentBroadcasts();
       openStream(stream.id);
-      showToast('Demo stream created. No video is being broadcast.');
+      showToast('Stream listing created in this browser. No video is being broadcast.');
     }
 
-    function endDemoStream() {
+    function endStreamListing() {
+      if (!requireAccount('manage your stream listing')) return;
       if (!activeStreamId) return;
-      const stream = demoStreams.find(item => item.id === activeStreamId);
+      const stream = streamListings.find(item => item.id === activeStreamId);
       if (!stream || !stream.own) { showToast('Only a stream created in this session can be ended.'); return; }
       stream.status = 'ended';
       closeStreamWatch();
       renderStreams();
       renderTournamentBroadcasts();
-      showToast('Your demo stream has ended.');
+      showToast('Your stream listing has ended.');
     }
 
-    document.getElementById('demo-stream-theme')?.addEventListener('change', function () {
-      const preview = document.getElementById('demo-stream-preview');
-      if (preview) preview.className = `flex aspect-video items-center justify-center rounded-xl border border-slate-700 bg-gradient-to-br ${this.value}`;
+    document.getElementById('stream-create-theme')?.addEventListener('change', function () {
+      const thumbnail = document.getElementById('stream-create-thumbnail');
+      if (thumbnail) thumbnail.className = `flex aspect-video items-center justify-center rounded-xl border border-slate-700 bg-gradient-to-br ${this.value}`;
     });
 
     window.onload = function() {
+      updateAuthUI();
+      normalizeAssetImages();
       renderChatList();
       selectChat('c1');
       renderLeaderboard();
@@ -3157,6 +3571,49 @@
     window.addEventListener('popstate', function () {
       if (!loadProfileFromUrl()) navigateTo('home');
     });
+  </script>
+
+  <script>
+    (function () {
+      document.querySelectorAll('.glass-card:not(.absolute)').forEach(card => {
+        card.classList.add('ankro-spotlight');
+        card.addEventListener('pointermove', event => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${event.clientX - rect.left}px`);
+          card.style.setProperty('--my', `${event.clientY - rect.top}px`);
+        }, { passive: true });
+      });
+
+      const revealTargets = document.querySelectorAll(
+        '#view-home > div, #view-home .glass-card, #view-rankings > div, #view-profile > div, #view-tournaments > div'
+      );
+      revealTargets.forEach(element => element.classList.add('ankro-reveal'));
+
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('ankro-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        }, { threshold: .08 });
+        revealTargets.forEach(element => observer.observe(element));
+      } else {
+        revealTargets.forEach(element => element.classList.add('ankro-visible'));
+      }
+
+      const navObserver = new MutationObserver(() => {
+        document.querySelectorAll('.view-panel:not(.hidden) .ankro-reveal').forEach(element => {
+          if (element.getBoundingClientRect().top < window.innerHeight * .92) {
+            element.classList.add('ankro-visible');
+          }
+        });
+      });
+      document.querySelectorAll('.view-panel').forEach(view => {
+        navObserver.observe(view, { attributes: true, attributeFilter: ['class'] });
+      });
+    })();
   </script>
 
 </body>
